@@ -42,6 +42,7 @@ final class SystemScreenRecordingMonitor: NSObject, ScreenRecordingMonitoring {
     private var recordingStartTime: Date?
     private var durationTimer: Timer?
     private var debounceIdleTask: Task<Void, Never>?
+    private var ownCaptureRecheckTask: Task<Void, Never>?
     private var hasRegisteredPrivateNotifications = false
 
     init(idleDelay: TimeInterval = 3) {
@@ -50,6 +51,7 @@ final class SystemScreenRecordingMonitor: NSObject, ScreenRecordingMonitoring {
 
     deinit {
         debounceIdleTask?.cancel()
+        ownCaptureRecheckTask?.cancel()
         durationTimer?.invalidate()
     }
 
@@ -67,6 +69,8 @@ final class SystemScreenRecordingMonitor: NSObject, ScreenRecordingMonitoring {
         isMonitoring = false
         stopDurationTracking()
         debounceIdleTask?.cancel()
+        ownCaptureRecheckTask?.cancel()
+        ownCaptureRecheckTask = nil
         isRecorderIdle = true
         applyRecordingState(false)
     }
@@ -130,6 +134,12 @@ private extension SystemScreenRecordingMonitor {
         let currentRecordingState = CGSIsScreenWatcherPresent()
         guard currentRecordingState != isRecording else { return }
 
+        // The picture this app takes of a system Live Activity looks like a recording for a moment.
+        if currentRecordingState, OwnScreenCapture.shared.isRunningOrJustEnded {
+            recheckAfterOwnCapture()
+            return
+        }
+
         lastUpdated = Date()
 
         if currentRecordingState {
@@ -141,6 +151,17 @@ private extension SystemScreenRecordingMonitor {
         }
 
         applyRecordingState(currentRecordingState)
+    }
+
+    func recheckAfterOwnCapture() {
+        guard ownCaptureRecheckTask == nil else { return }
+
+        ownCaptureRecheckTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(250))
+            guard !Task.isCancelled, let self else { return }
+            self.ownCaptureRecheckTask = nil
+            self.checkRecordingStatus()
+        }
     }
 
     func applyRecordingState(_ nextIsRecording: Bool) {

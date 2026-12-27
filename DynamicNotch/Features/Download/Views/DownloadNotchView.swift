@@ -27,7 +27,7 @@ struct DownloadNotchView: NotchCompactView {
     var compactTrailing: some View {
         if let download {
             DownloadProgressIndicatorView(
-                progress: download.progress,
+                download: download,
                 indicatorStyle: indicatorStyle,
                 barWidth: 34,
                 barHeight: 4,
@@ -42,7 +42,7 @@ struct DownloadNotchView: NotchCompactView {
     var minimal: some View {
         if let download {
             DownloadProgressIndicatorView(
-                progress: download.progress,
+                download: download,
                 indicatorStyle: .circle,
                 barWidth: 34,
                 barHeight: 4,

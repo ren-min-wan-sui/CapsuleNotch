@@ -53,6 +53,10 @@ struct ScreenRecordingContent: NotchContentProtocol, DynamicIslandCustomizable {
         }
     }
 
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        .init(width: notchWidth + (style == .compact ? 44 : 96), height: baseHeight)
+    }
+
     func expandedSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         return .init(width: baseWidth + 130, height: baseHeight + 60)
     }

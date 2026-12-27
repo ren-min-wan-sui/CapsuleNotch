@@ -33,6 +33,10 @@ struct FocusOnNotchContent: NotchContentProtocol, DynamicIslandCustomizable {
         return .init(width: baseWidth + 65, height: baseHeight)
     }
 
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        .init(width: notchWidth + focusModeType.wrappedCompactExtraWidth(for: appearanceStyle), height: baseHeight)
+    }
+
     func expandedSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         return .init(width: baseWidth + 140, height: baseHeight + 60)
     }

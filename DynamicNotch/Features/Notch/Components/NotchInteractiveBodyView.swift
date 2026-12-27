@@ -35,23 +35,7 @@ struct NotchInteractiveBodyView: View {
         )
         .background(alignment: .trailing) {
             if notchViewModel.presentedNotchSize.height <= notchViewModel.notchModel.baseHeight {
-                if let secondaryContent = notchViewModel.displayedSecondaryLiveActivityContent {
-                    let circleSize = notchViewModel.notchModel.baseHeight
-                    NotchMinimalBubbleView(
-                        notchViewModel: notchViewModel,
-                        settingsViewModel: settingsViewModel,
-                        content: secondaryContent,
-                        baseSize: circleSize,
-                        strokeColor: minimalStrokeColor(for: secondaryContent),
-                        onMotionChanged: { extraWidth, shiftX, scale in
-                            minimalBubbleExtraWidth = extraWidth
-                            minimalBubbleShiftX = shiftX
-                            minimalBubblePressScale = scale
-                        }
-                    )
-                    .offset(x: circleSize + 8)
-                    .transition(.scale.combined(with: .opacity).animation(notchViewModel.animations.showLiveActivtyMinimal))
-                }
+                minimalBubbles
             }
         }
         .background(alignment: .topLeading) {
@@ -66,7 +50,7 @@ struct NotchInteractiveBodyView: View {
         }
         .offset(
             x: notchViewModel.splitLeadingOffsetX + notchViewModel.horizontalShakeOffset,
-            y: notchViewModel.isDynamicIsland ? 9 : 1
+            y: notchViewModel.isFloatingIsland ? 9 : 1
         )
         .contextMenu {
             NotchContextMenu(settingsViewModel: settingsViewModel)
@@ -77,6 +61,38 @@ struct NotchInteractiveBodyView: View {
         .animation(.easeOut(duration: 0.15), value: isMetaballBridgeActive)
     }
     
+    private var minimalBubbles: some View {
+        let circleSize = notchViewModel.notchModel.baseHeight
+        let contents = notchViewModel.displayedBubbleContents
+
+        return ZStack(alignment: .trailing) {
+            ForEach(Array(contents.enumerated()), id: \.element.id) { index, content in
+                NotchMinimalBubbleView(
+                    notchViewModel: notchViewModel,
+                    settingsViewModel: settingsViewModel,
+                    content: content,
+                    baseSize: circleSize,
+                    strokeColor: minimalStrokeColor(for: content),
+                    onMotionChanged: { extraWidth, shiftX, scale in
+                        // Only the first circle can merge with the island.
+                        guard notchViewModel.displayedBubbleContents.first?.id == content.id else { return }
+                        minimalBubbleExtraWidth = extraWidth
+                        minimalBubbleShiftX = shiftX
+                        minimalBubblePressScale = scale
+                    }
+                )
+                .offset(x: (circleSize + 8) * CGFloat(index + 1))
+                .transition(.scale.combined(with: .opacity).animation(notchViewModel.animations.showLiveActivtyMinimal))
+            }
+        }
+        .animation(notchViewModel.animations.showLiveActivtyMinimal, value: contents.map(\.id))
+        .onChange(of: contents.first?.id) { _, _ in
+            minimalBubbleExtraWidth = 0
+            minimalBubbleShiftX = 0
+            minimalBubblePressScale = 1
+        }
+    }
+
     @ViewBuilder
     private func metaballBridgeView(circleSize: CGFloat) -> some View {
         let bleed: CGFloat = 24
@@ -167,7 +183,7 @@ struct NotchInteractiveBodyView: View {
             height: notchViewModel.presentedNotchSize.height
         )
         let bleedX: CGFloat = 72
-        let bleedTop: CGFloat = isDynamicIsland ? (isWidthOnly ? 9 : 28) : 0
+        let bleedTop: CGFloat = notchViewModel.isFloatingIsland ? (isWidthOnly ? 9 : 28) : 0
         let fadeBottom: CGFloat = isWidthOnly ? 16 : 72
         let totalSize = CGSize(
             width: blurAnchorSize.width + bleedX * 2,
@@ -195,11 +211,10 @@ struct NotchInteractiveBodyView: View {
 
     private var backdropTrailingBubbleWidth: CGFloat {
         guard notchViewModel.isDynamicIsland,
-              isBackdropBlurWidthOnly,
-              notchViewModel.displayedSecondaryLiveActivityContent != nil else {
+              isBackdropBlurWidthOnly else {
             return 0
         }
-        return notchViewModel.notchModel.baseHeight + 8
+        return (notchViewModel.notchModel.baseHeight + 8) * CGFloat(notchViewModel.displayedBubbleContents.count)
     }
 
     private var isBackdropBlurWidthOnly: Bool {

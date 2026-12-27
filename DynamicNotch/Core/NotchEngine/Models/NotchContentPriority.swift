@@ -12,6 +12,7 @@ enum NotchContentPriority {
         case calendar
         case screenRecording
         case vpn
+        case systemLiveActivity
 
         var id: String { rawValue }
 
@@ -35,6 +36,8 @@ enum NotchContentPriority {
                 NotchContentPriority.screenRecording
             case .vpn:
                 NotchContentPriority.vpn
+            case .systemLiveActivity:
+                NotchContentPriority.systemLiveActivity
             }
         }
         
@@ -58,6 +61,8 @@ enum NotchContentPriority {
                 "settings.notch.priorities.row.calendar"
             case .vpn:
                 "settings.notch.priorities.row.vpn"
+            case .systemLiveActivity:
+                "settings.notch.priorities.row.systemLiveActivity"
             }
         }
         
@@ -81,6 +86,8 @@ enum NotchContentPriority {
                 return "calendar"
             case .vpn:
                 return "network.badge.shield.half.filled"
+            case .systemLiveActivity:
+                return "iphone"
             }
         }
         
@@ -104,6 +111,8 @@ enum NotchContentPriority {
                     .blue
             case .vpn:
                     .blue
+            case .systemLiveActivity:
+                    .indigo
             }
         }
     }
@@ -120,6 +129,7 @@ enum NotchContentPriority {
         .nowPlaying,
         .calendar,
         .screenRecording,
+        .systemLiveActivity,
     ]
 
     static let `default` = 0
@@ -132,6 +142,7 @@ enum NotchContentPriority {
     static let nowPlaying = 7
     static let calendar = 8
     static let screenRecording = 9
+    static let systemLiveActivity = 10
 
     static let dragAndDrop = 10001
     static let softwareUpdate = 10002

@@ -65,6 +65,11 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
     }
 
     var displayedSecondaryLiveActivityContent: NotchContentProtocol? {
+        displayedBubbleContents.first
+    }
+
+    /// The activities in the circles next to the island, nearest first.
+    var displayedBubbleContents: [NotchContentProtocol] {
         guard isDynamicIsland,
               hasDisplayedContent,
               !isActivityPresentationHidden,
@@ -75,9 +80,9 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
                   baseWidth: notchModel.baseWidth,
                   baseHeight: notchModel.baseHeight
               ).height <= notchModel.baseHeight else {
-            return nil
+            return []
         }
-        return notchModel.secondaryLiveActivityContent
+        return notchModel.bubbleLiveActivityContents
     }
 
     var isSplitMinimalLeadingActive: Bool {
@@ -98,7 +103,21 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
     }
 
     var isDynamicIsland: Bool {
-        topInset == 0
+        topInset == 0 || wrapsPhysicalNotch
+    }
+
+    /// `true` when the capsule is drawn around the physical notch and therefore touches the top of the screen.
+    var wrapsPhysicalNotch: Bool {
+        notchModel.wrappedNotchWidth != nil
+    }
+
+    /// `true` for the island on notchless screens, which floats below the top of the screen.
+    var isFloatingIsland: Bool {
+        isDynamicIsland && !wrapsPhysicalNotch
+    }
+
+    var surfaceScaleAnchor: UnitPoint {
+        isFloatingIsland ? .center : .top
     }
 
     var isDisplayingExpandedLiveActivity: Bool {
@@ -304,6 +323,7 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
             height: height,
             isDisplayingExpandedLiveActivity: isDisplayingExpandedLiveActivity,
             displayedContent: displayedContent,
+            laysOutBelowPhysicalNotch: displayedNotchModel.laysOutBelowPhysicalNotch,
             gestureExpansion: expansion
         )
     }
@@ -380,13 +400,15 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
 
         self.topInset = calculated.topInset
         geometryCoordinator.topInset = calculated.topInset
+        geometryCoordinator.wrapsPhysicalNotch = calculated.wrappedNotchWidth != nil
 
         let applyGeometry = {
             self.engine.updateBaseGeometry(
                 width: calculated.width,
                 height: calculated.height,
                 scale: calculated.scale,
-                isDynamicIsland: calculated.isDynamicIsland
+                isDynamicIsland: calculated.isDynamicIsland,
+                wrappedNotchWidth: calculated.wrappedNotchWidth
             )
         }
 
@@ -582,6 +604,7 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
 
     // MARK: - Engine & Coordinator Bindings
     private func bindEngine() {
+        engine.maximumVisibleActivities = settings.maximumVisibleActivities
         notchModel = engine.notchModel
         showNotch = engine.showNotch
         cachedStrokeColor = engine.cachedStrokeColor
@@ -725,6 +748,14 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in
                 self?.engine.refreshLiveActivityPriorities()
+            }
+            .store(in: &cancellables)
+
+        NotificationCenter.default.publisher(for: .notchActivityLimitDidChange)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                guard let self else { return }
+                self.engine.maximumVisibleActivities = self.settings.maximumVisibleActivities
             }
             .store(in: &cancellables)
     }

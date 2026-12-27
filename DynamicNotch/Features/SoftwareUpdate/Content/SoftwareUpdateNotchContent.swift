@@ -27,6 +27,10 @@ struct SoftwareUpdateNotchContent: NotchContentProtocol, DynamicIslandCustomizab
         .init(width: baseWidth + 60, height: baseHeight)
     }
     
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        .init(width: notchWidth + 56, height: baseHeight)
+    }
+
     func expandedSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         .init(width: baseWidth + 120, height: baseHeight + 65)
     }

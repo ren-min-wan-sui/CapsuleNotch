@@ -718,6 +718,10 @@ struct DebugSequenceNotchContent: NotchContentProtocol, DynamicIslandCustomizabl
         base.dynamicIslandSize(baseWidth: baseWidth, baseHeight: baseHeight)
     }
 
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        base.wrappedCompactSize(notchWidth: notchWidth, baseHeight: baseHeight)
+    }
+
     func expandedDynamicIslandSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         base.expandedDynamicIslandSize(baseWidth: baseWidth, baseHeight: baseHeight)
     }

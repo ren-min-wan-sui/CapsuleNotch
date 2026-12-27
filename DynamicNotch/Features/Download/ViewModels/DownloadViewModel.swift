@@ -133,13 +133,27 @@ private extension DownloadViewModel {
             return $0.byteCount > $1.byteCount
         }
 
-        latestObservedDownloads = sortedDownloads
+        let downloads = keepingPrimaryDownload(in: sortedDownloads)
+        latestObservedDownloads = downloads
 
         #if DEBUG
         guard debugPreviewDownloads == nil else { return }
         #endif
 
-        commit(sortedDownloads)
+        commit(downloads)
+    }
+
+    /// Several downloads take turns at being the latest one to grow.
+    /// The one already on display stays there until it ends or stalls.
+    func keepingPrimaryDownload(in sortedDownloads: [DownloadModel]) -> [DownloadModel] {
+        guard let latest = sortedDownloads.first,
+              let index = sortedDownloads.firstIndex(where: { $0.id == latestObservedDownloads.first?.id }),
+              latest.lastUpdatedAt.timeIntervalSince(sortedDownloads[index].lastUpdatedAt) < 3 else {
+            return sortedDownloads
+        }
+        var downloads = sortedDownloads
+        downloads.insert(downloads.remove(at: index), at: 0)
+        return downloads
     }
 
     func commit(_ downloads: [DownloadModel], emitEvent: Bool = true) {

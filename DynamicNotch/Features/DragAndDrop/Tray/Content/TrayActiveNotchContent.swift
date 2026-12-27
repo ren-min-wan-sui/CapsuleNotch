@@ -20,6 +20,10 @@ struct TrayActiveNotchContent: NotchContentProtocol, DynamicIslandCustomizable {
         return .init(width: baseWidth + 75, height: baseHeight)
     }
 
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        .init(width: notchWidth + 58, height: baseHeight)
+    }
+
     func expandedSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         return .init(width: baseWidth + 200, height: baseHeight + 110)
     }

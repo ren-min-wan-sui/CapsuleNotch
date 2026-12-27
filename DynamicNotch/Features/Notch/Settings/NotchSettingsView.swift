@@ -14,6 +14,7 @@ struct NotchSettingsView: View {
     var body: some View {
         SettingsPageScrollView {
             appearanceCard
+            activitiesCard
             gesturesCard
             otherSettings
         }
@@ -24,6 +25,19 @@ struct NotchSettingsView: View {
         }
     }
     
+    private var activitiesCard: some View {
+        SettingsCard {
+            SettingsMenuRow(
+                title: "settings.notch.maximumActivities.title",
+                description: "settings.notch.maximumActivities.desc",
+                options: Array(NotchActivityLimit.range),
+                optionTitle: { LocalizedStringKey(String($0)) },
+                accessibilityIdentifier: "settings.notch.maximumActivities",
+                selection: $applicationSettings.maximumVisibleActivities
+            )
+        }
+    }
+
     private var gesturesCard: some View {
         SettingsCard {
             SettingsToggleRow(

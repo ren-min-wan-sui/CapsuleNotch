@@ -75,6 +75,13 @@ struct HudNotchContent: NotchContentProtocol, DynamicIslandCustomizable {
         return .init(width: width, height: height)
     }
     
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        guard style == .compact else {
+            return compactDynamicIslandSize(baseWidth: notchWidth, baseHeight: baseHeight)
+        }
+        return .init(width: notchWidth + (indicatorStyle == .circle ? 62 : 124), height: baseHeight)
+    }
+
     @MainActor
     func compactView() -> AnyView {
         AnyView(

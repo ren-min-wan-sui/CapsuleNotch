@@ -55,6 +55,14 @@ final class ApplicationSettingsStore: SettingsStoreBase, NotchSettingsProviding 
     @StoredDefault(key: GeneralSettingsStorage.Keys.menuBarIcon, defaultValue: true)
     var isMenuBarIconVisible: Bool
 
+    /// Show the Live Activities of macOS and a paired iPhone in the notch.
+    @StoredDefault(key: GeneralSettingsStorage.Keys.systemLiveActivityEnabled, defaultValue: true)
+    var isSystemLiveActivityEnabled: Bool
+
+    /// Hide the original in the menu bar while the notch shows it.
+    @StoredDefault(key: GeneralSettingsStorage.Keys.systemLiveActivityOriginalHidden, defaultValue: true)
+    var isSystemLiveActivityOriginalHidden: Bool
+
     @StoredDefault(key: GeneralSettingsStorage.Keys.notchStrokeEnabled, defaultValue: false)
     var isShowNotchStrokeEnabled: Bool
 
@@ -137,6 +145,19 @@ final class ApplicationSettingsStore: SettingsStoreBase, NotchSettingsProviding 
     )
     var notchlessWindowMarginOffset: Int
 
+    @Published var maximumVisibleActivities: Int {
+        didSet {
+            let clamped = NotchActivityLimit.clamped(maximumVisibleActivities)
+            if clamped != maximumVisibleActivities {
+                maximumVisibleActivities = clamped
+                return
+            }
+            guard oldValue != maximumVisibleActivities else { return }
+            persist(maximumVisibleActivities, for: GeneralSettingsStorage.Keys.maximumVisibleActivities)
+            NotificationCenter.default.post(name: .notchActivityLimitDidChange, object: self)
+        }
+    }
+
     @Published var notchContentPriorityOverrides: [String: Int] {
         didSet {
             let sanitizedOverrides = NotchContentPriority.sanitizedOverrides(notchContentPriorityOverrides)
@@ -183,6 +204,10 @@ final class ApplicationSettingsStore: SettingsStoreBase, NotchSettingsProviding 
             rawValue: defaults.string(forKey: GeneralSettingsStorage.Keys.displayLocation) ?? NotchDisplayLocation.main.rawValue
         ) ?? .main
         self.notchContentPriorityOverrides = NotchContentPriority.overrideValues(defaults: defaults)
+        self.maximumVisibleActivities = NotchActivityLimit.clamped(
+            defaults.object(forKey: GeneralSettingsStorage.Keys.maximumVisibleActivities) as? Int
+                ?? NotchActivityLimit.defaultValue
+        )
 
         super.init(defaults: defaults)
         persistSanitizedNotchStrokeSettingsIfNeeded()
@@ -198,6 +223,10 @@ final class ApplicationSettingsStore: SettingsStoreBase, NotchSettingsProviding 
         )
 
         isMenuBarIconVisible = defaultBool(for: GeneralSettingsStorage.Keys.menuBarIcon)
+        isSystemLiveActivityEnabled = defaultBool(for: GeneralSettingsStorage.Keys.systemLiveActivityEnabled)
+        isSystemLiveActivityOriginalHidden = defaultBool(
+            for: GeneralSettingsStorage.Keys.systemLiveActivityOriginalHidden
+        )
         displayLocation = NotchDisplayLocation(
             rawValue: defaultString(for: GeneralSettingsStorage.Keys.displayLocation)
         ) ?? .main
@@ -285,6 +314,7 @@ final class ApplicationSettingsStore: SettingsStoreBase, NotchSettingsProviding 
         notchStrokeOpacity = defaultDouble(for: GeneralSettingsStorage.Keys.notchStrokeOpacity)
         notchWidth = defaultInt(for: GeneralSettingsStorage.Keys.notchWidth)
         notchHeight = defaultInt(for: GeneralSettingsStorage.Keys.notchHeight)
+        maximumVisibleActivities = defaultInt(for: GeneralSettingsStorage.Keys.maximumVisibleActivities)
     }
 
     func reset() {

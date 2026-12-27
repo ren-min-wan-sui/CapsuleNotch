@@ -66,6 +66,10 @@ struct TimerNotchContent: NotchContentProtocol, DynamicIslandCustomizable {
         .init(width: baseWidth + minimalTimerSize - 10, height: baseHeight)
     }
 
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        .init(width: notchWidth + (source.formattedTime(at: .now).contains("h") ? 130 : 96), height: baseHeight)
+    }
+
     func expandedSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         .init(width: baseWidth + 170, height: baseHeight + 60)
     }

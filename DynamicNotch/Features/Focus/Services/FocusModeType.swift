@@ -293,3 +293,15 @@ internal final class FocusMetadataReader {
         }
     }
 }
+
+extension FocusModeType {
+    /// Width that the capsule around the physical notch needs beside the notch, both sides together.
+    /// The mode icons differ in width, so narrow icons can keep the capsule smaller.
+    func wrappedCompactExtraWidth(for style: FocusAppearanceStyle) -> CGFloat {
+        switch self {
+        case .gaming, .custom: 68
+        case .sleep, .driving: style == .iconsOnly ? 62 : 66
+        default: style == .iconsOnly ? 58 : 66
+        }
+    }
+}

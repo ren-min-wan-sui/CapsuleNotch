@@ -160,8 +160,8 @@ struct NotchMinimalBubbleView: View {
         }
         .frame(width: width, height: height)
         .offset(x: motion.shiftX)
-        .scaleEffect(pressScale, anchor: .center)
-        .shadow(color: .black.opacity(0.2), radius: 10)
+        .scaleEffect(pressScale, anchor: notchViewModel.surfaceScaleAnchor)
+        .shadow(color: .black.opacity(notchViewModel.wrapsPhysicalNotch ? 0 : 0.2), radius: 10)
         .contentShape(DynamicIslandShape(cornerRadius: cornerRadius))
         .background(
             NotchMouseSwipeMonitorRepresentable(

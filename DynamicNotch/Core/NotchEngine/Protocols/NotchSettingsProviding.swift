@@ -11,4 +11,9 @@ protocol NotchSettingsProviding: AnyObject {
     var notchCollapseInteraction: NotchCollapseInteraction { get }
     var isNotchHoverHapticEnabled: Bool { get }
     var isCloseAtFocusLiveActivityEnabled: Bool { get }
+    var maximumVisibleActivities: Int { get }
+}
+
+extension NotchSettingsProviding {
+    var maximumVisibleActivities: Int { NotchActivityLimit.defaultValue }
 }

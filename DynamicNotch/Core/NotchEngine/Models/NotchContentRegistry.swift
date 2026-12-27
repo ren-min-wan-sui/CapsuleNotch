@@ -36,6 +36,13 @@ enum NotchContentRegistry {
         )
     }
 
+    enum SystemLiveActivity {
+        static let active = NotchContentDescriptor(
+            id: "system.liveActivity",
+            priorityKey: .systemLiveActivity
+        )
+    }
+
     enum Wifi {
         static let hotspot = NotchContentDescriptor(
             id: "hotspot.active",

@@ -6,6 +6,7 @@ enum GeneralSettingsStorage {
         static let notchBackgroundStyle = "settings.notch.backgroundStyle"
         static let notchWidth = "notchWidth"
         static let notchHeight = "notchHeight"
+        static let maximumVisibleActivities = "settings.notch.maximumVisibleActivities"
         static let menuBarIcon = "isMenuBarIconVisible"
         static let notchStrokeEnabled = "isShowNotchStrokeEnabled"
         static let notchStrokeOpacity = "notchStrokeOpacity"
@@ -65,6 +66,8 @@ enum GeneralSettingsStorage {
         static let timerSoundEnabled = "settings.timer.soundEnabled"
         static let timerSound = "settings.timer.sound"
         static let screenRecordingLiveActivityEnabled = "settings.live.screenRecording"
+        static let systemLiveActivityEnabled = "settings.live.system"
+        static let systemLiveActivityOriginalHidden = "settings.live.system.hidesOriginal"
         static let screenRecordingStyle = "settings.screenRecording.style"
         static let screenshotActivityEnabled = "settings.live.screenshot"
         static let screenshotDisableSystemThumbnail = "settings.screenshot.disableSystemThumbnail"
@@ -129,6 +132,7 @@ enum GeneralSettingsStorage {
         Keys.appearanceMode: SettingsAppearanceMode.system.rawValue,
         Keys.notchWidth: 0,
         Keys.notchHeight: 0,
+        Keys.maximumVisibleActivities: NotchActivityLimit.defaultValue,
         Keys.menuBarIcon: true,
         Keys.notchStrokeEnabled: true,
         Keys.notchStrokeOpacity: 0.6,
@@ -169,7 +173,7 @@ enum GeneralSettingsStorage {
         Keys.focusOnTemporaryActivityDuration: 3,
         Keys.focusAppearanceStyle: FocusAppearanceStyle.iconsOnly.rawValue,
         Keys.nowPlayingLiveActivityEnabled: true,
-        Keys.closeAtFocusLiveActivityEnabled: true,
+        Keys.closeAtFocusLiveActivityEnabled: false,
         Keys.nowPlayingFavoriteButtonVisible: true,
         Keys.nowPlayingOutputDeviceButtonVisible: true,
         Keys.nowPlayingArtwork3DEffectEnabled: true,
@@ -188,6 +192,8 @@ enum GeneralSettingsStorage {
         Keys.timerSoundEnabled: true,
         Keys.timerSound: TimerSound.radar.rawValue,
         Keys.screenRecordingLiveActivityEnabled: true,
+        Keys.systemLiveActivityEnabled: true,
+        Keys.systemLiveActivityOriginalHidden: true,
         Keys.screenRecordingStyle: ScreenRecordingStyle.detailed.rawValue,
         Keys.screenshotActivityEnabled: true,
         Keys.screenshotDisableSystemThumbnail: true,

@@ -1098,7 +1098,7 @@ final class NotchViewModelIntegrationTests: XCTestCase {
         )
         TestLifetime.retain(viewModel)
 
-        XCTAssertEqual(viewModel.notchModel.baseWidth, 222.245, accuracy: 0.01)
+        XCTAssertEqual(viewModel.notchModel.baseWidth, 234, accuracy: 0.01)
         XCTAssertEqual(viewModel.notchModel.baseHeight, 37.0, accuracy: 0.001)
 
         settings.displayLocation = .main
@@ -1144,7 +1144,10 @@ final class NotchViewModelIntegrationTests: XCTestCase {
         let viewModel = NotchViewModel(
             settings: TestNotchSettings(),
             hideDelay: 0.01,
-            queueDelay: 0
+            queueDelay: 0,
+            screenMetricsProvider: { _ in
+                (width: 1440, topInset: 0, notchSize: nil)
+            }
         )
         TestLifetime.retain(viewModel)
 
@@ -1362,7 +1365,10 @@ final class NotchViewModelIntegrationTests: XCTestCase {
         let viewModel = NotchViewModel(
             settings: TestNotchSettings(),
             hideDelay: 0.01,
-            queueDelay: 0
+            queueDelay: 0,
+            screenMetricsProvider: { _ in
+                (width: 1440, topInset: 0, notchSize: nil)
+            }
         )
         TestLifetime.retain(viewModel)
 

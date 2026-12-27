@@ -37,6 +37,10 @@ struct DownloadNotchContent: NotchContentProtocol, DynamicIslandCustomizable {
         return .init(width: baseWidth + width, height: baseHeight)
     }
     
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        .init(width: notchWidth + (indicatorStyle == .circle ? 56 : 92), height: baseHeight)
+    }
+
     func expandedSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         .init(width: baseWidth + 150, height: baseHeight + 65)
     }

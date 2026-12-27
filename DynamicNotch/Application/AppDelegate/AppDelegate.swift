@@ -77,6 +77,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             _ = lockScreenFaceIDWindowManager
             hardwareHUDMonitor.startMonitoring()
             container.notchlessWindowConstrainer.start()
+            container.systemLiveActivityController.activate()
 
             NotificationCenter.default.addObserver(
                 self,
@@ -118,6 +119,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         container.screenRecordingViewModel.stopMonitoring()
         container.hardwareHUDMonitor.stopMonitoring()
         container.notchlessWindowConstrainer.stop()
+        container.systemLiveActivityController.deactivate()
         if !isRunningUITests {
             container.lockScreenPanelManager.invalidate()
             container.lockScreenLiveActivityWindowManager.invalidate()

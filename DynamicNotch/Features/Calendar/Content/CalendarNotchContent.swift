@@ -25,6 +25,10 @@ struct CalendarNotchContent: NotchContentProtocol, DynamicIslandCustomizable {
         return .init(width: baseWidth + extraWidth, height: baseHeight)
     }
     
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        .init(width: notchWidth + (isAMPM ? 144 : 96), height: baseHeight)
+    }
+
     func expandedSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         .init(width: baseWidth + 130, height: baseHeight + 105)
     }

@@ -47,6 +47,14 @@ final class AppContainer {
 
     lazy var notchEventCoordinator = NotchEventCoordinator(container: self)
 
+    lazy var systemLiveActivityController = SystemLiveActivityController(
+        notchViewModel: notchViewModel,
+        settings: settingsViewModel.application,
+        reader: AppEnvironment.isRunningTests ? InactiveSystemLiveActivityReader() : SystemLiveActivityReader(),
+        capture: AppEnvironment.isRunningTests ? InactiveSystemLiveActivityCapture() : SystemLiveActivityCapture(),
+        canPresent: { [weak self] in self?.notchEventCoordinator.isOnboardingActive == false }
+    )
+
     lazy var lockScreenPanelManager = LockScreenPanelManager(
         nowPlayingViewModel: nowPlayingViewModel,
         lockScreenManager: lockScreenManager,

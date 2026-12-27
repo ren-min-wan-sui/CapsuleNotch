@@ -16,6 +16,10 @@ protocol DynamicIslandCustomizable {
     /// Apple Dynamic Island: Frame size for compact presentation in floating pill mode.
     func compactDynamicIslandSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize
 
+    /// Frame size for compact presentation in the capsule that is drawn around the physical notch.
+    /// Content sits beside the notch, so only the width past `notchWidth` is visible.
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize
+
     /// Apple Dynamic Island: Frame size for expanded presentation in floating pill mode.
     func expandedDynamicIslandSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize
 
@@ -31,6 +35,10 @@ protocol DynamicIslandCustomizable {
 }
 
 extension DynamicIslandCustomizable where Self: NotchContentProtocol {
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        compactDynamicIslandSize(baseWidth: notchWidth, baseHeight: baseHeight)
+    }
+
     func compactDynamicIslandSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         dynamicIslandSize(baseWidth: baseWidth, baseHeight: baseHeight)
     }

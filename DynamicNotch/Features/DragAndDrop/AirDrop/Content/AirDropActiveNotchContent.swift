@@ -26,6 +26,10 @@ struct AirDropActiveNotchContent: NotchContentProtocol, DynamicIslandCustomizabl
         return .init(width: baseWidth + 65, height: baseHeight)
     }
 
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        .init(width: notchWidth + 58, height: baseHeight)
+    }
+
     func expandedSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         return .init(width: baseWidth + 120, height: baseHeight + 70)
     }

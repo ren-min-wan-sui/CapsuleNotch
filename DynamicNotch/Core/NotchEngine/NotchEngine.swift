@@ -41,6 +41,16 @@ final class NotchEngine: ObservableObject {
     private var currentTemporaryNotificationDuration: TimeInterval?
     private var eventQueue: [NotchState] = []
 
+    /// The island and the circles next to it together.
+    var maximumVisibleActivities = NotchActivityLimit.defaultValue {
+        didSet {
+            guard maximumVisibleActivities != oldValue else { return }
+            withAnimation(animations.updateContent) {
+                syncSecondaryLiveActivity()
+            }
+        }
+    }
+
     func setPreferredLiveActivity(id: String?) {
         preferredLiveActivityID = id
     }
@@ -252,17 +262,25 @@ final class NotchEngine: ObservableObject {
         canOpenActiveWindowLink
     }
 
-    func updateBaseGeometry(width: CGFloat, height: CGFloat, scale: CGFloat, isDynamicIsland: Bool) {
+    func updateBaseGeometry(
+        width: CGFloat,
+        height: CGFloat,
+        scale: CGFloat,
+        isDynamicIsland: Bool,
+        wrappedNotchWidth: CGFloat? = nil
+    ) {
         guard notchModel.baseWidth != width ||
               notchModel.baseHeight != height ||
               notchModel.scale != scale ||
-              notchModel.isDynamicIsland != isDynamicIsland else {
+              notchModel.isDynamicIsland != isDynamicIsland ||
+              notchModel.wrappedNotchWidth != wrappedNotchWidth else {
             return
         }
         notchModel.baseWidth = width
         notchModel.baseHeight = height
         notchModel.scale = scale
         notchModel.isDynamicIsland = isDynamicIsland
+        notchModel.wrappedNotchWidth = wrappedNotchWidth
         notchModel.updateToken = UUID()
     }
 
@@ -838,11 +856,12 @@ final class NotchEngine: ObservableObject {
             return
         }
 
-        notchModel.secondaryLiveActivityContent = activeLiveActivities.first {
+        let others = activeLiveActivities.filter {
             $0.id != primaryID &&
             $0.supportsMinimalPresentation &&
             !dismissedLiveActivityIDs.contains($0.id)
         }
+        notchModel.bubbleLiveActivityContents = Array(others.prefix(max(0, maximumVisibleActivities - 1)))
     }
 
     private func sortActiveLiveActivitiesByPriority() {

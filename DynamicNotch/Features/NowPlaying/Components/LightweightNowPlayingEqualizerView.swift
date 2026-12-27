@@ -1,23 +1,34 @@
 import SwiftUI
 internal import AppKit
 
+/// What moves the bars of the equalizer.
+enum NowPlayingEqualizerSource {
+    /// The sound that the Mac is playing right now.
+    case systemAudio
+    /// A looping animation, for previews without playback.
+    case decorative
+}
+
 struct LightweightNowPlayingEqualizerView: NSViewRepresentable {
     let isPlaying: Bool
+    let source: NowPlayingEqualizerSource
     let colors: [NSColor]
     let barHeight: CGFloat
     let barWidth: CGFloat
     let cornerRadius: CGFloat?
 
-    init(isPlaying: Bool, colors: [NSColor], barHeight: CGFloat = 16, barWidth: CGFloat = 2, cornerRadius: CGFloat? = nil) {
+    init(isPlaying: Bool, source: NowPlayingEqualizerSource = .systemAudio, colors: [NSColor], barHeight: CGFloat = 16, barWidth: CGFloat = 2, cornerRadius: CGFloat? = nil) {
         self.isPlaying = isPlaying
+        self.source = source
         self.colors = colors
         self.barHeight = barHeight
         self.barWidth = barWidth
         self.cornerRadius = cornerRadius
     }
 
-    init(isPlaying: Bool, color: NSColor, barHeight: CGFloat = 16, barWidth: CGFloat = 2, cornerRadius: CGFloat? = nil) {
+    init(isPlaying: Bool, source: NowPlayingEqualizerSource = .systemAudio, color: NSColor, barHeight: CGFloat = 16, barWidth: CGFloat = 2, cornerRadius: CGFloat? = nil) {
         self.isPlaying = isPlaying
+        self.source = source
         self.colors = [color]
         self.barHeight = barHeight
         self.barWidth = barWidth
@@ -26,6 +37,7 @@ struct LightweightNowPlayingEqualizerView: NSViewRepresentable {
 
     func makeNSView(context: Context) -> LightweightNowPlayingEqualizerNSView {
         let view = LightweightNowPlayingEqualizerNSView()
+        view.source = AppEnvironment.isRunningTests || !SystemAudioLevelMonitor.isSupported ? .decorative : source
         view.setBarHeight(barHeight)
         view.setBarWidth(barWidth)
         view.setCornerRadius(cornerRadius)
@@ -61,6 +73,10 @@ final class LightweightNowPlayingEqualizerNSView: NSView {
     private let gradientLayer = CAGradientLayer()
     private let maskContainerLayer = CALayer()
     private var barLayers: [CALayer] = []
+    /// Set before the first playback, it does not change afterwards.
+    var source = NowPlayingEqualizerSource.systemAudio
+    private var levelDisplayLink: CADisplayLink?
+    private var levelHeights = [CGFloat](repeating: 0, count: Metrics.barCount)
     private var isAnimating = false
     private var isPlaying = false
     private var barColors: [NSColor] = [.white]
@@ -198,6 +214,7 @@ final class LightweightNowPlayingEqualizerNSView: NSView {
             return
         }
         isAnimating = false
+        stopFollowingAudio()
         resetBars(animated: animated)
     }
 }
@@ -299,7 +316,7 @@ private extension LightweightNowPlayingEqualizerNSView {
                     x: 0,
                     y: 0,
                     width: barWidth,
-                    height: barHeight
+                    height: levelDisplayLink == nil ? barHeight : levelHeights[index]
                 )
                 barLayer.position = CGPoint(x: x + barWidth / 2, y: centerY)
                 barLayer.cornerRadius = resolvedRadius
@@ -340,6 +357,11 @@ private extension LightweightNowPlayingEqualizerNSView {
     func start() {
         guard !isAnimating else { return }
         isAnimating = true
+
+        if source == .systemAudio {
+            startFollowingAudio()
+            return
+        }
         
         let resolvedRadius = customCornerRadius ?? (barWidth / 2.0)
         let minScale = minimumPlayingScale
@@ -361,8 +383,42 @@ private extension LightweightNowPlayingEqualizerNSView {
         CATransaction.commit()
     }
     
+    func startFollowingAudio() {
+        guard levelDisplayLink == nil else { return }
+        levelHeights = [CGFloat](repeating: barWidth, count: Metrics.barCount)
+        SystemAudioLevelMonitor.shared.beginUse()
+
+        let link = displayLink(target: self, selector: #selector(drawAudioLevels))
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: 24, maximum: 60, preferred: 60)
+        link.add(to: .main, forMode: .common)
+        levelDisplayLink = link
+        updateBarCornerRadius()
+    }
+
+    func stopFollowingAudio() {
+        guard let levelDisplayLink else { return }
+        levelDisplayLink.invalidate()
+        self.levelDisplayLink = nil
+        SystemAudioLevelMonitor.shared.endUse()
+    }
+
+    /// Draws silence as a row of dots and the loudest band at full height.
+    @objc func drawAudioLevels() {
+        let levels = SystemAudioLevelMonitor.shared.levels
+
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        for (index, barLayer) in barLayers.enumerated() where index < levels.count {
+            let height = barWidth + (barHeight - barWidth) * CGFloat(levels[index])
+            guard abs(height - levelHeights[index]) > 0.05 || barLayer.bounds.height != levelHeights[index] else { continue }
+            levelHeights[index] = height
+            barLayer.bounds = CGRect(x: 0, y: 0, width: barWidth, height: height)
+        }
+        CATransaction.commit()
+    }
+
     func restartWaveAnimations() {
-        guard isAnimating else { return }
+        guard isAnimating, source == .decorative else { return }
         let minScale = minimumPlayingScale
         for (index, barLayer) in barLayers.enumerated() {
             let animation = makeWaveAnimation(forBarIndex: index, minScale: minScale, layer: barLayer)

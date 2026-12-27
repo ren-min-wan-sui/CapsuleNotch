@@ -52,6 +52,16 @@ struct BluetoothConnectedNotchContent: NotchContentProtocol, DynamicIslandCustom
         return .init(width: baseWidth + CGFloat(width), height: settings.bluetoothAppearanceStyle == .compact ? baseHeight : 80)
     }
     
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        guard settings.bluetoothAppearanceStyle == .compact else {
+            return compactDynamicIslandSize(baseWidth: notchWidth, baseHeight: baseHeight)
+        }
+        return .init(
+            width: notchWidth + (settings.bluetoothBatteryIndicatorStyle == .circle ? 62 : 88),
+            height: baseHeight
+        )
+    }
+
     @MainActor
     func compactView() -> AnyView {
         AnyView(

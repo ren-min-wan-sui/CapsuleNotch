@@ -27,8 +27,14 @@ struct NotchModel: Equatable {
     /// Currently active persistent Live Activity (Apple: ongoing `Activity<Attributes>` content).
     var liveActivityContent: NotchContentProtocol? = nil
 
-    /// Secondary active Live Activity displayed in a detached minimal circle when multiple activities are active.
-    var secondaryLiveActivityContent: NotchContentProtocol? = nil
+    /// Further active Live Activities, each displayed in its own detached minimal circle, nearest first.
+    var bubbleLiveActivityContents: [NotchContentProtocol] = []
+
+    /// The activity in the first detached circle.
+    var secondaryLiveActivityContent: NotchContentProtocol? {
+        get { bubbleLiveActivityContents.first }
+        set { bubbleLiveActivityContents = newValue.map { [$0] } ?? [] }
+    }
 
     /// Currently active transient alert or HUD notification (Apple: transient Dynamic Island alert/banner).
     /// When present, this content takes visual precedence over the ongoing Live Activity.
@@ -54,6 +60,9 @@ struct NotchModel: Equatable {
     /// Hardware style flag: `true` for floating Dynamic Island pill (screens without physical notch), `false` for hardware bezel notch.
     var isDynamicIsland: Bool = false
 
+    /// Width of the physical notch when the capsule is drawn around it, otherwise `nil`.
+    var wrappedNotchWidth: CGFloat? = nil
+
     // MARK: - Presentation State & Identification
 
     /// Indicates whether the Notch/Island is actively presenting the expanded mode of an expandable activity (Apple: `isExpanded`).
@@ -77,20 +86,16 @@ struct NotchModel: Equatable {
         guard let content else { return .init(width: baseWidth, height: baseHeight) }
 
         let resolvedSize: CGSize
-        if isPresentingExpanded {
+        if let wrappedNotchWidth {
+            resolvedSize = wrappedSize(for: content, notchWidth: wrappedNotchWidth)
+        } else if isPresentingExpanded {
             resolvedSize = isDynamicIsland
                 ? content.expandedDynamicIslandSize(baseWidth: baseWidth, baseHeight: baseHeight)
                 : content.expandedSize(baseWidth: baseWidth, baseHeight: baseHeight)
         } else if isDynamicIsland {
-            let fullSize = content.compactDynamicIslandSize(baseWidth: baseWidth, baseHeight: baseHeight)
-            if secondaryLiveActivityContent != nil &&
-               alertContent == nil &&
-               fullSize.height <= baseHeight {
-                let extraWidth = max(0, fullSize.width - baseWidth)
-                resolvedSize = CGSize(width: baseWidth + extraWidth * 0.5, height: fullSize.height)
-            } else {
-                resolvedSize = fullSize
-            }
+            resolvedSize = splitSizeIfNeeded(
+                content.compactDynamicIslandSize(baseWidth: baseWidth, baseHeight: baseHeight)
+            )
         } else {
             resolvedSize = content.compactSize(baseWidth: baseWidth, baseHeight: baseHeight)
         }
@@ -99,6 +104,61 @@ struct NotchModel: Equatable {
             width: max(baseWidth, resolvedSize.width),
             height: resolvedSize.height
         )
+    }
+
+    /// `true` when the content is taller than the capsule around the physical notch,
+    /// so it has to be laid out below the notch instead of beside it.
+    var laysOutBelowPhysicalNotch: Bool {
+        guard let wrappedNotchWidth, let content else { return false }
+        return isPresentingExpanded || isTall(content, notchWidth: wrappedNotchWidth)
+    }
+
+    /// Horizontal space cut from each side of content laid out below the physical notch.
+    var tallContentTrim: CGFloat {
+        guard laysOutBelowPhysicalNotch, let content else { return 0 }
+        return trim(forTallWidth: tallSize(for: content).width)
+    }
+
+    private func wrappedSize(for content: NotchContentProtocol, notchWidth: CGFloat) -> CGSize {
+        guard isPresentingExpanded || isTall(content, notchWidth: notchWidth) else {
+            return splitSizeIfNeeded(
+                content.wrappedCompactSize(notchWidth: notchWidth, baseHeight: baseHeight)
+            )
+        }
+
+        let size = tallSize(for: content)
+        return CGSize(width: size.width - trim(forTallWidth: size.width) * 2, height: size.height)
+    }
+
+    private func isTall(_ content: NotchContentProtocol, notchWidth: CGFloat) -> Bool {
+        content.wrappedCompactSize(notchWidth: notchWidth, baseHeight: baseHeight).height
+            > baseHeight + NotchCapsuleMetrics.tallContentThreshold
+    }
+
+    private func tallSize(for content: NotchContentProtocol) -> CGSize {
+        isPresentingExpanded
+            ? content.expandedSize(baseWidth: baseWidth, baseHeight: baseHeight)
+            : content.compactSize(baseWidth: baseWidth, baseHeight: baseHeight)
+    }
+
+    private func trim(forTallWidth width: CGFloat) -> CGFloat {
+        let shoulder = (width - baseWidth) * 0.5
+        return min(
+            NotchCapsuleMetrics.maximumTallContentTrim,
+            max(0, shoulder - NotchCapsuleMetrics.minimumTallContentShoulder)
+        )
+    }
+
+    /// Drops the trailing half of a compact activity while the secondary bubble is next to it.
+    private func splitSizeIfNeeded(_ fullSize: CGSize) -> CGSize {
+        guard secondaryLiveActivityContent != nil,
+              alertContent == nil,
+              fullSize.height <= baseHeight else {
+            return fullSize
+        }
+
+        let extraWidth = max(0, fullSize.width - baseWidth)
+        return CGSize(width: baseWidth + extraWidth * 0.5, height: fullSize.height)
     }
 
     /// Corner radii (top and bottom curves) for current presentation mode and hardware style.
@@ -203,12 +263,13 @@ struct NotchModel: Equatable {
 
     static func == (lhs: NotchModel, rhs: NotchModel) -> Bool {
         lhs.content?.id == rhs.content?.id &&
-        lhs.secondaryLiveActivityContent?.id == rhs.secondaryLiveActivityContent?.id &&
+        lhs.bubbleLiveActivityContents.map(\.id) == rhs.bubbleLiveActivityContents.map(\.id) &&
         lhs.isExpanded == rhs.isExpanded &&
         lhs.baseWidth == rhs.baseWidth &&
         lhs.baseHeight == rhs.baseHeight &&
         lhs.scale == rhs.scale &&
         lhs.isDynamicIsland == rhs.isDynamicIsland &&
+        lhs.wrappedNotchWidth == rhs.wrappedNotchWidth &&
         lhs.updateToken == rhs.updateToken
     }
 }

@@ -8,12 +8,37 @@
 import SwiftUI
 import Combine
 
+/// Geometry of the capsule that is drawn around the physical notch.
+enum NotchCapsuleMetrics {
+    /// How far the resting capsule reaches past each side of the physical notch.
+    ///
+    /// The capsule's ends are round, so a smaller overhang exposes more of the notch's square top corners,
+    /// which makes the top of the capsule look squarer than the bottom. 10 pt exposes 1.2 pt of height,
+    /// 14 pt exposes 0.1 pt, which is less than a pixel.
+    static let overhang: CGFloat = 14
+
+    /// Extra height above which content is laid out below the physical notch instead of beside it.
+    static let tallContentThreshold: CGFloat = 20
+
+    /// Corner radius limit for content laid out below the physical notch. Such content sits low in its shape,
+    /// so in a full capsule the top would look empty and the bottom crowded.
+    static let tallContentCornerRadius: CGFloat = 34
+
+    /// Horizontal padding that notch layouts reserve for the flared notch corners, which a capsule does not have.
+    static let maximumTallContentTrim: CGFloat = 20
+
+    /// Width that tall content keeps on each side of the resting capsule before any trimming.
+    static let minimumTallContentShoulder: CGFloat = 50
+}
+
 struct CalculatedNotchGeometry {
     let width: CGFloat
     let height: CGFloat
     let scale: CGFloat
     let topInset: CGFloat
     let isDynamicIsland: Bool
+    /// Width of the physical notch when the capsule is drawn around it, otherwise `nil`.
+    let wrappedNotchWidth: CGFloat?
 }
 
 @MainActor
@@ -25,9 +50,10 @@ final class NotchGeometryCoordinator: ObservableObject {
     @Published var horizontalShakeOffset: CGFloat = 0
 
     var isClosingHeightStaged = false
+    var wrapsPhysicalNotch = false
 
     var isDynamicIsland: Bool {
-        topInset == 0
+        topInset == 0 || wrapsPhysicalNotch
     }
 
     private var collapseTransitionResetWorkItem: DispatchWorkItem?
@@ -95,6 +121,17 @@ final class NotchGeometryCoordinator: ObservableObject {
         let scale = max(0.35, screenWidth / baseScreenWidth)
         let widthScale = scale > 1.0 ? 1.0 + (scale - 1.0) * 0.35 : scale
 
+        if topInset > 0, let notchSize = screenMetrics.notchSize {
+            return CalculatedNotchGeometry(
+                width: notchSize.width + NotchCapsuleMetrics.overhang * 2 + CGFloat(notchWidthSetting),
+                height: notchSize.height + CGFloat(notchHeightSetting),
+                scale: scale,
+                topInset: topInset,
+                isDynamicIsland: true,
+                wrappedNotchWidth: notchSize.width
+            )
+        }
+
         let isDynamicIsland = topInset == 0
         let widthOffset = CGFloat(notchWidthSetting) + 2
         let heightOffset = CGFloat(notchHeightSetting)
@@ -119,7 +156,8 @@ final class NotchGeometryCoordinator: ObservableObject {
             height: finalHeight,
             scale: scale,
             topInset: topInset,
-            isDynamicIsland: isDynamicIsland
+            isDynamicIsland: isDynamicIsland,
+            wrappedNotchWidth: nil
         )
     }
 
@@ -234,9 +272,10 @@ final class NotchGeometryCoordinator: ObservableObject {
         height: CGFloat,
         isDisplayingExpandedLiveActivity: Bool,
         displayedContent: NotchContentProtocol?,
+        laysOutBelowPhysicalNotch: Bool = false,
         gestureExpansion: CGFloat
     ) -> CGFloat {
-        let baseRadius: CGFloat
+        var baseRadius: CGFloat
         if isDisplayingExpandedLiveActivity {
             if let customizable = displayedContent {
                 baseRadius = customizable.expandedDynamicIslandCornerRadius(baseHeight: height)
@@ -249,6 +288,9 @@ final class NotchGeometryCoordinator: ObservableObject {
             } else {
                 baseRadius = height * 0.5
             }
+        }
+        if laysOutBelowPhysicalNotch {
+            baseRadius = min(baseRadius, max(NotchCapsuleMetrics.tallContentCornerRadius, height * 0.2))
         }
         return baseRadius + gestureExpansion
     }

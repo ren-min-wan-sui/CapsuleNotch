@@ -27,6 +27,16 @@ struct HotspotActiveContent: NotchContentProtocol, DynamicIslandCustomizable {
         return .init(width: baseWidth + extraWidth, height: baseHeight)
     }
     
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        let extraWidth: CGFloat
+        switch appearanceStyle {
+        case .minimal: extraWidth = 58
+        case .detailed: extraWidth = 66
+        case .battery: extraWidth = 85
+        }
+        return .init(width: notchWidth + extraWidth, height: baseHeight)
+    }
+
     @MainActor
     func compactView() -> AnyView {
         AnyView(

@@ -47,6 +47,10 @@ struct NowPlayingNotchContent: NotchContentProtocol, DynamicIslandCustomizable {
         .init(width: baseWidth + 65, height: baseHeight)
     }
     
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        .init(width: notchWidth + 60, height: baseHeight)
+    }
+
     func expandedSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         .init(width: baseWidth + 180, height: baseHeight + 160)
     }

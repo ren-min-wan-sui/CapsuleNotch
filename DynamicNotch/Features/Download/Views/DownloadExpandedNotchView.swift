@@ -71,7 +71,8 @@ private struct DownloadExpandedNotchContentView: View {
     
     private var indicator: some View {
         VStack(alignment: .trailing, spacing: 4) {
-            Text(progressLabel(for: download.progress))
+            Text(download.progressText)
+                .monospacedDigit()
                 .font(.system(size: 14, weight: .semibold, design: .rounded))
             
             Text(speedLabel(for: download))
@@ -85,13 +86,5 @@ private struct DownloadExpandedNotchContentView: View {
     private func speedLabel(for download: DownloadModel) -> String {
         guard download.bytesPerSecond > 0 else { return "0 KB/s" }
         return "\(Self.byteCountFormatter.string(fromByteCount: download.bytesPerSecond))/s"
-    }
-    
-    private func progressLabel(for progress: Double) -> String {
-        "\(Int((clampedProgress(progress) * 100).rounded()))%"
-    }
-    
-    private func clampedProgress(_ progress: Double) -> Double {
-        min(max(progress, 0), 1)
     }
 }

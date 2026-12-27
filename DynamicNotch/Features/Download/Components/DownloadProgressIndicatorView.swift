@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct DownloadProgressIndicatorView: View {
-    let progress: Double
+    let download: DownloadModel
     let indicatorStyle: DownloadProgressIndicatorStyle
     let barWidth: CGFloat
     let barHeight: CGFloat
@@ -16,36 +16,54 @@ struct DownloadProgressIndicatorView: View {
     let circleLineWidth: CGFloat
     let percentFontSize: CGFloat
 
-    private var clampedProgress: CGFloat {
-        max(0.06, min(CGFloat(progress), 1))
+    /// A ring needs a minimum to be visible at all.
+    private var ringProgress: CGFloat {
+        max(0.06, CGFloat(download.knownProgress ?? 0))
     }
     
     var body: some View {
         Group {
             switch indicatorStyle {
             case .percent:
-                Text("\(Int((clampedProgress * 100).rounded()))%")
-                    .font(.system(size: percentFontSize))
+                Text(download.progressText)
+                    .font(.system(size: download.isProgressKnown ? percentFontSize : percentFontSize - 3))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .fixedSize()
                     .foregroundStyle(Color.accentColor.gradient)
+                    // The text follows the download directly instead of fading from one number to the next.
+                    .contentTransition(.identity)
+                    .animation(nil, value: download.progressText)
 
             case .circle:
-                CircleIndicatorView(
-                    progress: clampedProgress,
-                    size: circleSize,
-                    lineWidth: circleLineWidth,
-                    trackStrokeColor: Color.accentColor.opacity(0.3),
-                    fillBackground: .clear,
-                    foregroundStyle: AngularGradient(
-                        colors: [
-                            .accentColor.opacity(0.3),
-                            .accentColor.opacity(0.9),
-                            .accentColor
-                        ],
-                        center: .center
-                    )
-                )
+                if download.isProgressKnown {
+                    ring
+                } else {
+                    Image(systemName: "arrow.down")
+                        .font(.system(size: circleSize * 0.7, weight: .semibold))
+                        .foregroundStyle(Color.accentColor.gradient)
+                        .frame(width: circleSize, height: circleSize)
+                }
             }
         }
-        .animation(.easeInOut(duration: 0.3), value: clampedProgress)
+    }
+
+    private var ring: some View {
+        CircleIndicatorView(
+            progress: ringProgress,
+            size: circleSize,
+            lineWidth: circleLineWidth,
+            trackStrokeColor: Color.accentColor.opacity(0.3),
+            fillBackground: .clear,
+            foregroundStyle: AngularGradient(
+                colors: [
+                    .accentColor.opacity(0.3),
+                    .accentColor.opacity(0.9),
+                    .accentColor
+                ],
+                center: .center
+            )
+        )
+        .animation(.linear(duration: 0.25), value: ringProgress)
     }
 }

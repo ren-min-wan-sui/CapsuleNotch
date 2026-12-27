@@ -108,6 +108,11 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
         set { application.notchWidth = newValue }
     }
 
+    var maximumVisibleActivities: Int {
+        get { application.maximumVisibleActivities }
+        set { application.maximumVisibleActivities = newValue }
+    }
+
     var notchHeight: Int {
         get { application.notchHeight }
         set { application.notchHeight = newValue }

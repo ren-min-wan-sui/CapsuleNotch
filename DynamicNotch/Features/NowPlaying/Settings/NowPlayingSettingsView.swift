@@ -216,6 +216,7 @@ private struct NowPlayingAppearancePreview: View {
                             
                             LightweightNowPlayingEqualizerView(
                                 isPlaying: true,
+                                source: .decorative,
                                 colors: [.gray],
                                 barHeight: 23,
                                 barWidth: 2.7

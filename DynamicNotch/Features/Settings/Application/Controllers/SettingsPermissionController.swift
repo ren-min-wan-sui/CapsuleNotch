@@ -19,6 +19,7 @@ enum Kind: String {
     case calendar
     case fullDiskAccess
     case automation
+    case screenRecording
 }
 
 struct PermissionItem: Identifiable {
@@ -78,12 +79,14 @@ final class SettingsPermissionController: NSObject, ObservableObject, CBCentralM
     @Published private(set) var calendarAuthorization: EKAuthorizationStatus
     @Published private(set) var isFullDiskAccessGranted: Bool
     @Published private(set) var isAutomationAccessGranted: Bool
+    @Published private(set) var isScreenRecordingGranted: Bool
 
     private var didPromptForAccessibility = false
     private var didPromptForPostEventAccess = false
     private var didPromptForCameraAccess = false
     private var didPromptForCalendarAccess = false
     private var didPromptForAutomationAccess = false
+    private var didPromptForScreenRecording = false
     private var bluetoothPermissionRequester: CBCentralManager?
     private var cancellables = Set<AnyCancellable>()
 
@@ -102,6 +105,9 @@ final class SettingsPermissionController: NSObject, ObservableObject, CBCentralM
     private static let fullDiskAccessPrivacySettingsURL = URL(
         string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
     )
+    private static let screenRecordingPrivacySettingsURL = URL(
+        string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"
+    )
     private static let automationPrivacySettingsURL = URL(
         string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation"
     )
@@ -114,6 +120,7 @@ final class SettingsPermissionController: NSObject, ObservableObject, CBCentralM
         self.calendarAuthorization = EKEventStore.authorizationStatus(for: .event)
         self.isFullDiskAccessGranted = FullDiskAccessAuthorization.hasPermission()
         self.isAutomationAccessGranted = Self.currentAutomationAccessState()
+        self.isScreenRecordingGranted = CGPreflightScreenCaptureAccess()
 
         super.init()
 
@@ -133,6 +140,7 @@ final class SettingsPermissionController: NSObject, ObservableObject, CBCentralM
         calendarAuthorization = EKEventStore.authorizationStatus(for: .event)
         isFullDiskAccessGranted = FullDiskAccessAuthorization.hasPermission()
         isAutomationAccessGranted = Self.currentAutomationAccessState()
+        isScreenRecordingGranted = CGPreflightScreenCaptureAccess()
     }
 
     var permissionItems: [PermissionItem] {
@@ -250,6 +258,25 @@ final class SettingsPermissionController: NSObject, ObservableObject, CBCentralM
                     didPromptForAutomationAccess ? "Open Privacy Settings" : "Grant Access"
                 ),
                 accessibilityIdentifier: "settings.permissions.automation"
+            ),
+            PermissionItem(
+                kind: .screenRecording,
+                titleKey: "settings.permissions.screenRecording.title",
+                fallbackTitle: "Screen Recording",
+                descriptionKey: "settings.permissions.screenRecording.description",
+                fallbackDescription: "Allow Screen Recording access to show system Live Activities in the notch.",
+                systemImage: "iphone",
+                tintColor: .indigo,
+                isGranted: isScreenRecordingGranted,
+                actionTitleKey: isScreenRecordingGranted ? nil : (
+                    didPromptForScreenRecording ?
+                    "settings.permissions.action.openPrivacySettings" :
+                    "settings.permissions.action.grantAccess"
+                ),
+                fallbackActionTitle: isScreenRecordingGranted ? nil : (
+                    didPromptForScreenRecording ? "Open Privacy Settings" : "Grant Access"
+                ),
+                accessibilityIdentifier: "settings.permissions.screenRecording"
             )
         ]
     }
@@ -270,6 +297,8 @@ final class SettingsPermissionController: NSObject, ObservableObject, CBCentralM
             Self.openFullDiskAccessPrivacySettings()
         case .automation:
             requestAutomationAccess()
+        case .screenRecording:
+            requestScreenRecordingAccess()
         }
     }
 
@@ -294,6 +323,19 @@ final class SettingsPermissionController: NSObject, ObservableObject, CBCentralM
             #endif
         } else {
             Self.openPrivacySettings()
+        }
+
+        refresh()
+    }
+
+    private func requestScreenRecordingAccess() {
+        guard !AppEnvironment.isRunningTests else { return }
+
+        if !didPromptForScreenRecording, !CGPreflightScreenCaptureAccess() {
+            didPromptForScreenRecording = true
+            _ = CGRequestScreenCaptureAccess()
+        } else if let url = Self.screenRecordingPrivacySettingsURL {
+            NSWorkspace.shared.open(url)
         }
 
         refresh()

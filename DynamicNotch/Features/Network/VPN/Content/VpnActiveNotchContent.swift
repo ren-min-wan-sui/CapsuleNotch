@@ -41,6 +41,10 @@ struct VpnActiveNotchContent: NotchContentProtocol, DynamicIslandCustomizable {
         .init(width: baseWidth + minimalTimerSize, height: baseHeight)
     }
 
+    func wrappedCompactSize(notchWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
+        .init(width: notchWidth + (formattedConnectedTime.contains("h") ? 130 : 90), height: baseHeight)
+    }
+
     func expandedSize(baseWidth: CGFloat, baseHeight: CGFloat) -> CGSize {
         .init(width: baseWidth + 160, height: baseHeight + 65)
     }

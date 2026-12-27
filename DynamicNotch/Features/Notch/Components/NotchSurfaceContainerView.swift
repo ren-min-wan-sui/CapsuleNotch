@@ -15,15 +15,30 @@ struct NotchSurfaceContainerView: View {
                 if notchViewModel.isDynamicIsland,
                    notchViewModel.notchModel.baseWidth > 0,
                    notchViewModel.notchModel.baseHeight > 0 {
-                    DynamicIslandShape(cornerRadius: notchViewModel.notchModel.baseHeight * 0.5)
-                        .fill(.black)
-                        .frame(width: notchViewModel.notchModel.baseWidth - 2, height: notchViewModel.notchModel.baseHeight - 2)
-                        .offset(x: -notchViewModel.splitLeadingOffsetX, y: 1)
+                    cameraAreaMask
+                        .offset(x: -notchViewModel.splitLeadingOffsetX)
                         .allowsHitTesting(false)
                 }
             }
     }
     
+    /// Keeps content out of the area that the camera housing covers.
+    @ViewBuilder
+    private var cameraAreaMask: some View {
+        let baseHeight = notchViewModel.notchModel.baseHeight
+        if let wrappedNotchWidth = notchViewModel.notchModel.wrappedNotchWidth {
+            Rectangle()
+                .fill(.black)
+                .frame(width: wrappedNotchWidth, height: baseHeight - 4)
+                .offset(y: 2)
+        } else {
+            DynamicIslandShape(cornerRadius: baseHeight * 0.5)
+                .fill(.black)
+                .frame(width: notchViewModel.notchModel.baseWidth - 2, height: baseHeight - 2)
+                .offset(y: 1)
+        }
+    }
+
     @ViewBuilder
     private var notchSurface: some View {
         let isDynamicIsland = notchViewModel.isDynamicIsland
@@ -44,17 +59,16 @@ struct NotchSurfaceContainerView: View {
         .scaleEffect(
             x: shouldApplyPressScale ? notchViewModel.pressScale : 1,
             y: shouldApplyPressScale ? notchViewModel.pressScale : 1,
-            anchor: isDynamicIsland ? .center : .top
+            anchor: notchViewModel.surfaceScaleAnchor
         )
         .scaleEffect(
             notchViewModel.collapseScale,
-            anchor: notchViewModel.isDynamicIsland ? .center : .top
+            anchor: notchViewModel.surfaceScaleAnchor
         )
     }
     
     @ViewBuilder
     private var contentOverlayWrapped: some View {
-        let isDynamicIsland = notchViewModel.isDynamicIsland
         let presentedSize = notchViewModel.presentedNotchSize
         if notchViewModel.isDynamicIsland {
             contentOverlay
@@ -69,11 +83,11 @@ struct NotchSurfaceContainerView: View {
                     .scaleEffect(
                         x: shouldApplyPressScale ? notchViewModel.pressScale : 1,
                         y: shouldApplyPressScale ? notchViewModel.pressScale : 1,
-                        anchor: isDynamicIsland ? .center : .top
+                        anchor: notchViewModel.surfaceScaleAnchor
                     )
                     .scaleEffect(
                         notchViewModel.collapseScale,
-                        anchor: notchViewModel.isDynamicIsland ? .center : .top
+                        anchor: notchViewModel.surfaceScaleAnchor
                     )
                 }
         } else {
@@ -90,11 +104,11 @@ struct NotchSurfaceContainerView: View {
                     .scaleEffect(
                         x: shouldApplyPressScale ? notchViewModel.pressScale : 1,
                         y: shouldApplyPressScale ? notchViewModel.pressScale : 1,
-                        anchor: isDynamicIsland ? .center : .top
+                        anchor: notchViewModel.surfaceScaleAnchor
                     )
                     .scaleEffect(
                         notchViewModel.collapseScale,
-                        anchor: notchViewModel.isDynamicIsland ? .center : .top
+                        anchor: notchViewModel.surfaceScaleAnchor
                     )
                 }
         }
@@ -107,11 +121,11 @@ struct NotchSurfaceContainerView: View {
                 .scaleEffect(
                     x: shouldApplyPressScale ? notchViewModel.pressScale : 1,
                     y: shouldApplyPressScale ? notchViewModel.pressScale : 1,
-                    anchor: notchViewModel.isDynamicIsland ? .center : .top
+                    anchor: notchViewModel.surfaceScaleAnchor
                 )
                 .scaleEffect(
                     notchViewModel.collapseScale,
-                    anchor: notchViewModel.isDynamicIsland ? .center : .top
+                    anchor: notchViewModel.surfaceScaleAnchor
                 )
             
                 .resizeAwareBlur(
@@ -153,12 +167,20 @@ struct NotchSurfaceContainerView: View {
             \.notchCompactPresentationStyle,
              notchViewModel.isSplitMinimalLeadingActive ? .splitLeading : .compact
         )
+        .environment(\.isNotchlessScreen, usesNotchlessLayout)
+        .padding(.horizontal, -notchViewModel.displayedNotchModel.tallContentTrim)
         .environment(\.onScrubbingChanged) { [weak notchViewModel] isScrubbing in
             notchViewModel?.isScrubbingContent = isScrubbing
             notchViewModel?.isHoveringScrollableContent = isScrubbing
         }
     }
     
+    /// Around the physical notch, only content beside the notch can use the notchless layout.
+    /// Taller content keeps the notch layout, which starts below the camera housing.
+    private var usesNotchlessLayout: Bool {
+        notchViewModel.isDynamicIsland && !notchViewModel.displayedNotchModel.laysOutBelowPhysicalNotch
+    }
+
     private var shouldApplyPressScale: Bool {
         notchViewModel.shouldApplyPressScale
     }

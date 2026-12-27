@@ -14,6 +14,7 @@ struct OtherSettingsView: View {
     var body: some View {
         SettingsPageScrollView {
             systemCard
+            systemLiveActivityCard
             themeCard
             networkPrivacyCard
         }
@@ -67,6 +68,35 @@ struct OtherSettingsView: View {
         }
     }
     
+    private var systemLiveActivityCard: some View {
+        SettingsCard {
+            SettingsToggleRow(
+                title: "settings.systemLiveActivity.title",
+                description: "settings.systemLiveActivity.desc",
+                systemImage: "iphone",
+                color: .indigo,
+                isOn: $applicationSettings.isSystemLiveActivityEnabled,
+                accessibilityIdentifier: "settings.general.systemLiveActivity"
+            )
+
+            if applicationSettings.isSystemLiveActivityEnabled {
+                Divider()
+                    .opacity(0.6)
+                    .padding(.leading, 43)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+
+                SettingsToggleRow(
+                    title: "settings.systemLiveActivity.hideOriginal.title",
+                    description: "settings.systemLiveActivity.hideOriginal.desc",
+                    systemImage: "eye.slash.fill",
+                    color: .gray,
+                    isOn: $applicationSettings.isSystemLiveActivityOriginalHidden,
+                    accessibilityIdentifier: "settings.general.systemLiveActivity.hideOriginal"
+                )
+            }
+        }
+    }
+
     private var systemCard: some View {
         SettingsCard {
             SettingsToggleRow(

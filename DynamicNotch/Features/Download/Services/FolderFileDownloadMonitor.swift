@@ -12,8 +12,8 @@ nonisolated final class FolderFileDownloadMonitor: DownloadMonitoring, @unchecke
         let directoryName: String
         let byteCount: Int64
         let isTemporaryFile: Bool
-        let authoritativeProgress: Double?
-        let authoritativeTotalBytes: Int64?
+        let publishedProgress: PublishedFileProgress?
+        let attributeFraction: Double?
     }
 
     private struct TrackedFile {
@@ -21,9 +21,8 @@ nonisolated final class FolderFileDownloadMonitor: DownloadMonitoring, @unchecke
         var displayName: String
         var directoryName: String
         var byteCount: Int64
-        var estimatedTotalByteCount: Int64
-        var progress: Double
-        var bytesPerSecond: Int64
+        var measurement: DownloadMeasurement
+        var chromiumInfo: ChromiumDownloadInfo?
         var isTemporaryFile: Bool
         var firstSeenAt: Date
         var lastSeenAt: Date
@@ -31,24 +30,23 @@ nonisolated final class FolderFileDownloadMonitor: DownloadMonitoring, @unchecke
     }
 
     private enum Metrics {
-        static let scanInterval: TimeInterval = 1.0
+        static let refreshInterval: TimeInterval = 0.25
+        /// Only every so many refreshes look for new files.
+        static let refreshesPerScan = 4
         static let activityTimeout: TimeInterval = 2.5
-        static let minimumVisibleProgress = 0.08
-        static let maximumVisibleProgress = 0.97
-        static let growthForecastMultiplier = 6.0
-        static let minimumRemainingBytes: Double = 2_000_000
-        static let steadyStateRemainingFraction = 0.08
     }
 
     private let fileManager: FileManager
     private let monitoredDirectories: [URL]
     private let chromiumReader: ChromiumDownloadMetadataReader
+    private let progressReader: any PublishedFileProgressReading
     private let callbackQueue = DispatchQueue(
         label: "com.dynamicnotch.download.monitor",
-        qos: .utility
+        qos: .default
     )
 
     private var timer: DispatchSourceTimer?
+    private var refreshCount = 0
     private var directoryWatcher: DirectoryWatcher?
     private var trackedFiles: [String: TrackedFile] = [:]
     private var lastPublishedTransfers: [DownloadModel] = []
@@ -57,11 +55,13 @@ nonisolated final class FolderFileDownloadMonitor: DownloadMonitoring, @unchecke
     init(
         fileManager: FileManager = .default,
         monitoredDirectories: [URL]? = nil,
-        chromiumReader: ChromiumDownloadMetadataReader = ChromiumDownloadMetadataReader()
+        chromiumReader: ChromiumDownloadMetadataReader = ChromiumDownloadMetadataReader(),
+        progressReader: any PublishedFileProgressReading = PublishedFileProgressObserver()
     ) {
         self.fileManager = fileManager
         self.monitoredDirectories = monitoredDirectories ?? Self.defaultDirectories(using: fileManager)
         self.chromiumReader = chromiumReader
+        self.progressReader = progressReader
     }
 
     deinit {
@@ -77,6 +77,9 @@ nonisolated final class FolderFileDownloadMonitor: DownloadMonitoring, @unchecke
             self.setupDirectoryWatcher()
             self.primeBaseline()
             self.performScan()
+            self.progressReader.start(directories: self.monitoredDirectories) { [weak self] in
+                self?.callbackQueue.async { self?.performScan() }
+            }
         }
     }
 
@@ -88,6 +91,7 @@ nonisolated final class FolderFileDownloadMonitor: DownloadMonitoring, @unchecke
             guard let self else { return }
             self.directoryWatcher?.stop()
             self.directoryWatcher = nil
+            self.progressReader.stop()
             self.stopTimer()
             self.trackedFiles.removeAll()
             self.lastPublishedTransfers.removeAll()
@@ -127,12 +131,20 @@ private extension FolderFileDownloadMonitor {
 
         let timer = DispatchSource.makeTimerSource(queue: callbackQueue)
         timer.schedule(
-            deadline: .now() + Metrics.scanInterval,
-            repeating: Metrics.scanInterval
+            deadline: .now() + Metrics.refreshInterval,
+            repeating: Metrics.refreshInterval,
+            leeway: .milliseconds(25)
         )
         timer.setEventHandler { [weak self] in
-            self?.performScan()
+            guard let self else { return }
+            self.refreshCount += 1
+            if self.refreshCount.isMultiple(of: Metrics.refreshesPerScan) {
+                self.performScan()
+            } else {
+                self.refreshActiveTransfers()
+            }
         }
+        refreshCount = 0
         self.timer = timer
         timer.resume()
     }
@@ -145,28 +157,7 @@ private extension FolderFileDownloadMonitor {
     private func primeBaseline() {
         let now = Date()
         trackedFiles = observedFiles().reduce(into: [:]) { result, observed in
-            let progress = resolveProgress(
-                for: observed,
-                growthDelta: observed.byteCount,
-                previousProgress: nil
-            )
-
-            result[observed.url.standardizedFileURL.path] = TrackedFile(
-                url: observed.url,
-                displayName: observed.displayName,
-                directoryName: observed.directoryName,
-                byteCount: observed.byteCount,
-                estimatedTotalByteCount: observed.authoritativeTotalBytes ?? estimatedTotalByteCount(
-                    currentByteCount: observed.byteCount,
-                    progress: progress
-                ),
-                progress: progress,
-                bytesPerSecond: 0,
-                isTemporaryFile: observed.isTemporaryFile,
-                firstSeenAt: now,
-                lastSeenAt: now,
-                lastGrowthAt: observed.isTemporaryFile ? now : nil
-            )
+            result[observed.url.standardizedFileURL.path] = tracked(observed, previous: nil, now: now)
         }
     }
 
@@ -174,90 +165,98 @@ private extension FolderFileDownloadMonitor {
         guard isMonitoring else { return }
 
         let now = Date()
-        let currentFiles = Dictionary(
-            uniqueKeysWithValues: observedFiles().map { ($0.url.standardizedFileURL.path, $0) }
+        var currentFiles: [String: TrackedFile] = [:]
+        for observed in observedFiles() {
+            let path = observed.url.standardizedFileURL.path
+            currentFiles[path] = tracked(observed, previous: trackedFiles[path], now: now)
+        }
+        trackedFiles = currentFiles
+        publishActiveTransfers(now: now)
+    }
+
+    /// Updates the running downloads without going through the folders again.
+    private func refreshActiveTransfers() {
+        guard isMonitoring else { return }
+
+        let now = Date()
+        for (path, file) in trackedFiles where isTransferActive(file, now: now) {
+            var url = file.url
+            url.removeAllCachedResourceValues()
+            guard let observed = observedFile(at: url, directoryName: file.directoryName, now: now) else {
+                performScan()
+                return
+            }
+            trackedFiles[path] = tracked(observed, previous: file, now: now, readsBrowserData: false)
+        }
+        publishActiveTransfers(now: now)
+    }
+
+    private func tracked(
+        _ observed: ObservedFile,
+        previous: TrackedFile?,
+        now: Date,
+        readsBrowserData: Bool = true
+    ) -> TrackedFile {
+        var file = previous ?? TrackedFile(
+            url: observed.url,
+            displayName: observed.displayName,
+            directoryName: observed.directoryName,
+            byteCount: observed.byteCount,
+            measurement: DownloadMeasurement(),
+            chromiumInfo: nil,
+            isTemporaryFile: observed.isTemporaryFile,
+            firstSeenAt: now,
+            lastSeenAt: now,
+            lastGrowthAt: observed.isTemporaryFile ? now : nil
         )
 
-        for (path, observed) in currentFiles {
-            if var tracked = trackedFiles[path] {
-                let growthDelta = max(0, observed.byteCount - tracked.byteCount)
-                let elapsedInterval = max(now.timeIntervalSince(tracked.lastSeenAt), 0.001)
-
-                if observed.byteCount > tracked.byteCount {
-                    tracked.lastGrowthAt = now
-                } else if tracked.isTemporaryFile && observed.isTemporaryFile {
-                    tracked.lastGrowthAt = tracked.lastGrowthAt ?? now
-                }
-
-                tracked.url = observed.url
-                tracked.displayName = observed.displayName
-                tracked.directoryName = observed.directoryName
-                tracked.byteCount = observed.byteCount
-                tracked.progress = resolveProgress(
-                    for: observed,
-                    growthDelta: growthDelta,
-                    previousProgress: tracked.progress
-                )
-                tracked.estimatedTotalByteCount = totalByteCount(
-                    for: observed,
-                    progress: tracked.progress,
-                    previousEstimate: tracked.estimatedTotalByteCount
-                )
-                tracked.bytesPerSecond = estimatedBytesPerSecond(
-                    growthDelta: growthDelta,
-                    elapsedInterval: elapsedInterval,
-                    previousBytesPerSecond: tracked.bytesPerSecond,
-                    lastGrowthAt: tracked.lastGrowthAt,
-                    now: now
-                )
-                tracked.isTemporaryFile = observed.isTemporaryFile
-                tracked.lastSeenAt = now
-                trackedFiles[path] = tracked
-            } else {
-                let progress = resolveProgress(
-                    for: observed,
-                    growthDelta: observed.byteCount,
-                    previousProgress: nil
-                )
-
-                trackedFiles[path] = TrackedFile(
-                    url: observed.url,
-                    displayName: observed.displayName,
-                    directoryName: observed.directoryName,
-                    byteCount: observed.byteCount,
-                    estimatedTotalByteCount: observed.authoritativeTotalBytes ?? estimatedTotalByteCount(
-                        currentByteCount: observed.byteCount,
-                        progress: progress
-                    ),
-                    progress: progress,
-                    bytesPerSecond: estimatedInitialBytesPerSecond(
-                        initialByteCount: observed.byteCount
-                    ),
-                    isTemporaryFile: observed.isTemporaryFile,
-                    firstSeenAt: now,
-                    lastSeenAt: now,
-                    lastGrowthAt: observed.isTemporaryFile ? now : nil
-                )
-            }
+        if observed.byteCount > file.byteCount {
+            file.lastGrowthAt = now
+        }
+        // The browser usually keeps its database locked, so this is only for downloads nobody reports.
+        if readsBrowserData,
+           file.chromiumInfo == nil,
+           file.measurement.totalBytes == nil,
+           observed.publishedProgress == nil,
+           observed.attributeFraction == nil,
+           observed.url.pathExtension.lowercased() == "crdownload" {
+            file.chromiumInfo = chromiumReader.downloadInfo(for: observed.url)
         }
 
-        trackedFiles = trackedFiles.filter { currentFiles[$0.key] != nil }
+        file.url = observed.url
+        file.displayName = file.chromiumInfo?.targetPath
+            .flatMap { $0.isEmpty ? nil : URL(fileURLWithPath: $0).lastPathComponent } ?? observed.displayName
+        file.directoryName = observed.directoryName
+        file.byteCount = observed.byteCount
+        file.isTemporaryFile = observed.isTemporaryFile
+        file.lastSeenAt = now
+        file.measurement.update(
+            bytesOnDisk: observed.byteCount,
+            published: observed.publishedProgress,
+            attributeFraction: observed.attributeFraction,
+            knownTotal: file.chromiumInfo?.totalBytes,
+            at: now
+        )
+        return file
+    }
 
+    private func publishActiveTransfers(now: Date) {
         let activeTransfers = trackedFiles.values
-            .compactMap { tracked -> DownloadModel? in
-                guard isTransferActive(tracked, now: now) else { return nil }
-
+            .filter { isTransferActive($0, now: now) }
+            .map { file in
+                let fraction = file.measurement.fraction
                 return DownloadModel(
-                    url: tracked.url,
-                    displayName: tracked.displayName,
-                    directoryName: tracked.directoryName,
-                    byteCount: tracked.byteCount,
-                    estimatedTotalByteCount: tracked.estimatedTotalByteCount,
-                    progress: tracked.progress,
-                    startedAt: tracked.firstSeenAt,
-                    lastUpdatedAt: tracked.lastGrowthAt ?? tracked.lastSeenAt,
-                    isTemporaryFile: tracked.isTemporaryFile,
-                    bytesPerSecond: tracked.bytesPerSecond
+                    url: file.url,
+                    displayName: file.displayName,
+                    directoryName: file.directoryName,
+                    byteCount: file.measurement.downloadedBytes,
+                    estimatedTotalByteCount: file.measurement.totalBytes ?? file.measurement.downloadedBytes,
+                    progress: fraction ?? 0,
+                    startedAt: file.firstSeenAt,
+                    lastUpdatedAt: file.lastGrowthAt ?? file.lastSeenAt,
+                    isTemporaryFile: file.isTemporaryFile,
+                    bytesPerSecond: file.measurement.bytesPerSecond,
+                    isProgressKnown: fraction != nil
                 )
             }
             .sorted {
@@ -302,80 +301,52 @@ private extension FolderFileDownloadMonitor {
         }
 
         let now = Date()
-        return urls.compactMap { url in
-            let fileName = url.lastPathComponent
-            let isTemporaryFile = isTemporaryDownloadFile(named: fileName)
+        return urls.compactMap { observedFile(at: $0, directoryName: directory.lastPathComponent, now: now) }
+    }
 
-            guard
-                let resourceValues = try? url.resourceValues(forKeys: [
-                    .isRegularFileKey,
-                    .isDirectoryKey,
-                    .fileSizeKey,
-                    .contentModificationDateKey
-                ])
-            else {
-                return nil
-            }
+    private func observedFile(at url: URL, directoryName: String, now: Date) -> ObservedFile? {
+        let fileName = url.lastPathComponent
+        let isTemporaryFile = isTemporaryDownloadFile(named: fileName)
 
-            let isRegular = resourceValues.isRegularFile == true
-            let isDir = resourceValues.isDirectory == true
+        guard
+            let resourceValues = try? url.resourceValues(forKeys: [
+                .isRegularFileKey,
+                .isDirectoryKey,
+                .fileSizeKey,
+                .contentModificationDateKey
+            ])
+        else {
+            return nil
+        }
 
-            // Optimization: Skip non-temporary regular files that have not been modified in the last 10 seconds.
-            // This avoids processing thousands of static files and calling standardizedFileURL / getxattr on them.
-            if !isTemporaryFile {
-                guard isRegular else { return nil }
-                if let modificationDate = resourceValues.contentModificationDate {
-                    if now.timeIntervalSince(modificationDate) > 10.0 {
-                        return nil
-                    }
-                } else {
+        let isRegular = resourceValues.isRegularFile == true
+        let isDir = resourceValues.isDirectory == true
+
+        // Optimization: Skip non-temporary regular files that have not been modified in the last 10 seconds.
+        // This avoids processing thousands of static files and calling standardizedFileURL / getxattr on them.
+        if !isTemporaryFile {
+            guard isRegular else { return nil }
+            if let modificationDate = resourceValues.contentModificationDate {
+                if now.timeIntervalSince(modificationDate) > 10.0 {
                     return nil
                 }
-            }
-
-            let standardizedURL = url.standardizedFileURL
-            let byteCount = isRegular ? Int64(resourceValues.fileSize ?? 0) : recursiveByteCount(in: standardizedURL)
-
-            var authoritativeProgress = downloadProgressAttribute(for: standardizedURL)
-            var authoritativeTotalBytes: Int64?
-            var resolvedDisplayName = displayName(for: fileName)
-
-            if authoritativeProgress == nil, isTemporaryFile, standardizedURL.pathExtension.lowercased() == "crdownload" {
-                if let info = chromiumReader.downloadInfo(for: standardizedURL), info.totalBytes > 0 {
-                    authoritativeTotalBytes = info.totalBytes
-                    authoritativeProgress = min(max(Double(byteCount) / Double(info.totalBytes), 0), 1)
-                    if let targetPath = info.targetPath, !targetPath.isEmpty {
-                        resolvedDisplayName = URL(fileURLWithPath: targetPath).lastPathComponent
-                    }
-                }
-            }
-
-            if isRegular {
-                return ObservedFile(
-                    url: standardizedURL,
-                    displayName: resolvedDisplayName,
-                    directoryName: directory.lastPathComponent,
-                    byteCount: byteCount,
-                    isTemporaryFile: isTemporaryFile,
-                    authoritativeProgress: authoritativeProgress,
-                    authoritativeTotalBytes: authoritativeTotalBytes
-                )
-            }
-
-            guard isDir, isTemporaryFile else {
+            } else {
                 return nil
             }
-
-            return ObservedFile(
-                url: standardizedURL,
-                displayName: resolvedDisplayName,
-                directoryName: directory.lastPathComponent,
-                byteCount: byteCount,
-                isTemporaryFile: true,
-                authoritativeProgress: authoritativeProgress,
-                authoritativeTotalBytes: authoritativeTotalBytes
-            )
         }
+
+        guard isRegular || (isDir && isTemporaryFile) else { return nil }
+
+        let standardizedURL = url.standardizedFileURL
+        return ObservedFile(
+            url: standardizedURL,
+            displayName: displayName(for: fileName),
+            directoryName: directoryName,
+            byteCount: isRegular ? Int64(resourceValues.fileSize ?? 0) : recursiveByteCount(in: standardizedURL),
+            isTemporaryFile: isTemporaryFile,
+            publishedProgress: progressReader.progress(for: standardizedURL),
+            attributeFraction: downloadProgressAttribute(for: standardizedURL)
+        )
     }
 
     private func isTransferActive(_ tracked: TrackedFile, now: Date) -> Bool {
@@ -392,46 +363,6 @@ private extension FolderFileDownloadMonitor {
         }
 
         return now.timeIntervalSince(lastGrowthAt) <= Metrics.activityTimeout
-    }
-
-    /// Uses the exact progress reported by the downloading app when available,
-    /// otherwise falls back to the size-growth heuristic.
-    private func resolveProgress(
-        for observed: ObservedFile,
-        growthDelta: Int64,
-        previousProgress: Double?
-    ) -> Double {
-        if let authoritative = observed.authoritativeProgress {
-            return min(max(authoritative, 0), 1)
-        }
-
-        return estimatedProgress(
-            currentByteCount: observed.byteCount,
-            growthDelta: growthDelta,
-            previousProgress: previousProgress,
-            isTemporaryFile: observed.isTemporaryFile
-        )
-    }
-
-    /// Derives the total transfer size from the exact reported progress when
-    /// available; otherwise preserves the original monotonic heuristic estimate.
-    private func totalByteCount(
-        for observed: ObservedFile,
-        progress: Double,
-        previousEstimate: Int64
-    ) -> Int64 {
-        if let authoritativeTotalBytes = observed.authoritativeTotalBytes, authoritativeTotalBytes > 0 {
-            return max(authoritativeTotalBytes, observed.byteCount)
-        }
-
-        if observed.authoritativeProgress != nil {
-            return estimatedTotalByteCount(
-                currentByteCount: observed.byteCount,
-                progress: progress
-            )
-        }
-
-        return max(previousEstimate, observed.byteCount)
     }
 
     /// Reads the `com.apple.progress.fractionCompleted` extended attribute that
@@ -459,78 +390,6 @@ private extension FolderFileDownloadMonitor {
             guard let value = Double(normalized), value.isFinite else { return nil }
             return min(max(value, 0), 1)
         }
-    }
-
-    private func estimatedProgress(
-        currentByteCount: Int64,
-        growthDelta: Int64,
-        previousProgress: Double?,
-        isTemporaryFile: Bool
-    ) -> Double {
-        let currentByteCount = max(0, currentByteCount)
-        guard currentByteCount > 0 else { return Metrics.minimumVisibleProgress }
-
-        let forecastFromGrowth = Double(max(0, growthDelta)) * Metrics.growthForecastMultiplier
-        let forecastFromCurrentSize = Double(currentByteCount) * Metrics.steadyStateRemainingFraction
-        let remainingFloor = isTemporaryFile ?
-            Metrics.minimumRemainingBytes :
-            Metrics.minimumRemainingBytes * 0.5
-
-        let estimatedRemainingBytes = max(
-            forecastFromGrowth,
-            forecastFromCurrentSize,
-            remainingFloor
-        )
-
-        var progress = Double(currentByteCount) / (Double(currentByteCount) + estimatedRemainingBytes)
-        progress = max(progress, Metrics.minimumVisibleProgress)
-        progress = min(progress, Metrics.maximumVisibleProgress)
-
-        if let previousProgress {
-            progress = max(previousProgress, progress)
-        }
-
-        return progress
-    }
-
-    private func estimatedInitialBytesPerSecond(initialByteCount: Int64) -> Int64 {
-        guard initialByteCount > 0 else { return 0 }
-        return Int64(Double(initialByteCount) / Metrics.scanInterval)
-    }
-
-    private func estimatedTotalByteCount(
-        currentByteCount: Int64,
-        progress: Double
-    ) -> Int64 {
-        let clampedProgress = min(max(progress, Metrics.minimumVisibleProgress), 1)
-        guard clampedProgress > 0 else { return max(0, currentByteCount) }
-
-        let estimatedTotal = Double(max(0, currentByteCount)) / clampedProgress
-        return max(currentByteCount, Int64(estimatedTotal.rounded()))
-    }
-
-    private func estimatedBytesPerSecond(
-        growthDelta: Int64,
-        elapsedInterval: TimeInterval,
-        previousBytesPerSecond: Int64,
-        lastGrowthAt: Date?,
-        now: Date
-    ) -> Int64 {
-        guard elapsedInterval > 0 else { return previousBytesPerSecond }
-
-        if growthDelta > 0 {
-            return Int64(Double(growthDelta) / elapsedInterval)
-        }
-
-        guard
-            previousBytesPerSecond > 0,
-            let lastGrowthAt,
-            now.timeIntervalSince(lastGrowthAt) <= Metrics.scanInterval * 1.2
-        else {
-            return 0
-        }
-
-        return previousBytesPerSecond
     }
 
     private func recursiveByteCount(in directory: URL) -> Int64 {
