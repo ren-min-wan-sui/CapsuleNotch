@@ -187,7 +187,7 @@ nonisolated struct FaceMatchResult: Sendable {
 // MARK: - Keychain Persistence
 
 nonisolated enum FaceIDProfileStore {
-    private static let serviceName = "com.Jackson.DynamicNotch.FaceID.Profile"
+    private static let serviceName = "io.github.ren-min-wan-sui.CapsuleNotch.FaceID.Profile"
     private static let accountName = NSUserName()
 
     @discardableResult

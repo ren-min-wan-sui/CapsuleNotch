@@ -80,7 +80,7 @@ nonisolated final class SystemAudioLevelMonitor: @unchecked Sendable {
         observeOutputDeviceIfNeeded()
 
         let description = CATapDescription(stereoGlobalTapButExcludeProcesses: ownProcessObjects())
-        description.name = "DynamicNotch waveform"
+        description.name = "CapsuleNotch waveform"
         description.isPrivate = true
         description.muteBehavior = .unmuted
 
@@ -98,7 +98,7 @@ nonisolated final class SystemAudioLevelMonitor: @unchecked Sendable {
         }
 
         let device: [String: Any] = [
-            kAudioAggregateDeviceNameKey: "DynamicNotch waveform",
+            kAudioAggregateDeviceNameKey: "CapsuleNotch waveform",
             kAudioAggregateDeviceUIDKey: "DynamicNotch.waveform.\(UUID().uuidString)",
             kAudioAggregateDeviceIsPrivateKey: true,
             kAudioAggregateDeviceTapAutoStartKey: true,

@@ -1,42 +1,41 @@
 <p align="center">
-  <img src="DynamicNotch/Resources/Assets.xcassets/AppIcon.appiconset/logo512.png" alt="DynamicNotch logo" width="96" />
+  <img src="DynamicNotch/Resources/Assets.xcassets/AppIcon.appiconset/logo512.png" alt="CapsuleNotch logo" width="96" />
 </p>
 
-<h1 align="center">DynamicNotch</h1>
+<h1 align="center">CapsuleNotch</h1>
 
 <p align="center">
   <strong>The native Dynamic Island and notch experience for macOS.</strong>
 </p>
 
 <p align="center">
-  DynamicNotch is a native macOS app for notched MacBooks that turns the notch into a live system surface for media,
+  CapsuleNotch is a native macOS app for notched MacBooks that turns the notch into a live system surface for media,
   downloads, AirDrop, timers, screen recording, connectivity events, lock-screen transitions, and custom hardware HUDs.
 </p>
 
 <p align="center">
-  <a href="https://github.com/jackson-storm/DynamicNotch/releases">
-    <img src="https://img.shields.io/github/downloads/jackson-storm/DynamicNotch/total?style=for-the-badge&label=Downloads&color=green&labelColor=black" alt="GitHub downloads" />
-  </a>
-  <a href="https://github.com/jackson-storm/DynamicNotch/releases/latest">
-    <img src="https://img.shields.io/github/v/release/jackson-storm/DynamicNotch?style=for-the-badge&label=Release&color=blue&labelColor=black" alt="Latest release" />
-  </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/jackson-storm/DynamicNotch?style=for-the-badge&label=License&color=orange&labelColor=black" alt="License" />
+    <img src="https://img.shields.io/badge/License-GPL--3.0-orange?style=for-the-badge&labelColor=black" alt="License: GPL-3.0" />
   </a>
   <img src="https://img.shields.io/badge/macOS-14.6%2B-gray?style=for-the-badge&labelColor=black" alt="macOS 14.6 or later" />
 </p>
 
-<p align="center">
-  <a href="https://t.me/Dynamic_Notch">
-    <img src="https://img.shields.io/badge/-Telegram-blue?style=for-the-badge&logo=telegram&logoColor=white&labelColor=26A5E4" alt="Telegram" />
-  </a>
-  <a href="https://dynamicnotch.org">
-    <img src="https://img.shields.io/badge/-Website-059669?style=for-the-badge&logo=safari&logoColor=white&labelColor=10B981" alt="DynamicNotch Website" />
-  </a>
-  <a href="mailto:evgeniy.petrukovich@icloud.com?subject=A%20question%20about%20Dynamic%20Notch">
-    <img src="https://img.shields.io/badge/-Contact%20Me-blue?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMCA0SDRjLTEuMSAwLTIgLjktMiAydjEyYzAgMS4xLjkgMiAyIDJoMTZjMS4xIDAgMi0uOSAyLTJWNmMwLTEuMS0uOS0yLTItMnptMCA0bC04IDUtOC01VjZsOCA1IDgtNXYyeiIvPjwvc3ZnPg%3D%3D&labelColor=0A84FF" alt="Send an email about DynamicNotch" />
-  </a>
-</p>
+> [!IMPORTANT]
+> CapsuleNotch is a **modified version** of [DynamicNotch](https://github.com/jackson-storm/DynamicNotch) by jackson-storm, changed since December 2026 and based on version 1.6.6. It is not made or supported by the original author. Please report problems with this version [here](https://github.com/ren-min-wan-sui/CapsuleNotch/issues), not to the original project.
+>
+> CapsuleNotch 由 jackson-storm 的 [DynamicNotch](https://github.com/jackson-storm/DynamicNotch) 1.6.6 修改而来，自 2026 年 12 月起改动，与原作者无关。这个版本的问题请在[这里](https://github.com/ren-min-wan-sui/CapsuleNotch/issues)反馈，不要找原项目。
+
+## 🧩 What This Version Changes
+
+- **Capsule around the physical notch**: on notched MacBooks the island is a full capsule that touches the top of the screen, also when nothing is active. Other activities appear in circles next to it.
+- **Up to three activities at once**: one in the capsule and two in circles. The number can be set from 1 to 3.
+- **Real waveform**: the bars next to playing media follow the sound that the Mac is playing. Nothing is recorded or saved. This needs the system audio permission.
+- **System Live Activities**: Live Activities that macOS shows in the menu bar appear in the capsule with their own icon and text. This needs the Accessibility and Screen Recording permissions.
+- **Exact download progress**: the percentage comes from the numbers that the browser reports. If the total size is unknown, the downloaded amount is shown instead of a guess.
+
+These changes have been tested on one Mac only: a 14-inch MacBook Pro with M5 and macOS 27.3.1. Download progress has been tested with Chrome, and system Live Activities with one activity from an iPhone.
+
+The pictures and the rest of this page come from the original project, so they show the original look.
 
 <p align="center">
   <img src="assets/DynamicIsland/IslandDesktop.png" alt="DynamicNotch preview" width="49%" />
@@ -79,29 +78,27 @@
 </tr>
 </table>
 
-> **Note:** This gallery displays only a selection of the events, live activities, and temporary alerts supported by DynamicNotch. Many other states, animations, and system transitions are supported.
+> **Note:** This gallery displays only a selection of the events, live activities, and temporary alerts supported by CapsuleNotch. Many other states, animations, and system transitions are supported.
 
 ## 📦 Installation
 
-1. Download the latest DMG from the [Releases](https://github.com/jackson-storm/DynamicNotch/releases) page.
-2. Drag `DynamicNotch` into `Applications`.
-3. Launch the app.
-4. Grant the permissions needed for the features you want to use.
-5. If macOS blocks the first launch, allow it from `System Settings > Privacy & Security`.
+There is no ready-made download of this version yet. Build it from source as described below, then grant the permissions needed for the features you want to use.
+
+The [releases of the original project](https://github.com/jackson-storm/DynamicNotch/releases) do not contain the changes listed above.
 
 ## 🛠️ Build From Source
 
 ```bash
-git clone https://github.com/jackson-storm/DynamicNotch.git
-cd DynamicNotch
+git clone https://github.com/ren-min-wan-sui/CapsuleNotch.git
+cd CapsuleNotch
 open DynamicNotch.xcodeproj
 ```
 
-Then run the `DynamicNotch` scheme from Xcode. Swift Package Manager dependencies are resolved by the project.
+The Xcode project keeps the name of the original. Choose your own team under `Signing & Capabilities`, then run the `DynamicNotch` scheme from Xcode. Swift Package Manager dependencies are resolved by the project.
 
 ## 💖 Support
 
-Without your support, the project will not be able to develop. If you would like to support the project, you can do so via:
+These addresses belong to the author of the original DynamicNotch. If you would like to support the original project, you can do so via:
 
 - **USDT (TRC-20)**: `TWYo42HQNuXSA5gmVoVV1973ScPqCtduvA`
 
@@ -111,8 +108,9 @@ Without your support, the project will not be able to develop. If you would like
 
 ## 🤝 Acknowledgements
 
-Special thanks to the following open-source projects and services that make DynamicNotch possible:
+Special thanks to the following open-source projects and services that make CapsuleNotch possible:
 
+- [DynamicNotch](https://github.com/jackson-storm/DynamicNotch) by jackson-storm — the project this version is based on.
 - [Lottie for iOS](https://github.com/airbnb/lottie-ios) — for rendering premium, smooth vector animations.
 - [LRCLIB](https://lrclib.net) — for providing the main engine for synchronized lyrics search.
 - [Lyrics.ovh](https://lyrics.ovh) — for serving as a fallback database for static song lyrics.
@@ -120,4 +118,4 @@ Special thanks to the following open-source projects and services that make Dyna
 
 ## 📄 License
 
-DynamicNotch is released under the GNU General Public License v3.0. See [LICENSE](LICENSE) for details.
+DynamicNotch and CapsuleNotch are released under the GNU General Public License v3.0. See [LICENSE](LICENSE) for details.

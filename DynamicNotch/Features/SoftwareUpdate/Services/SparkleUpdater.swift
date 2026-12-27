@@ -12,8 +12,8 @@ internal import AppKit
 final class AppUpdater: ObservableObject {
     static let shared = AppUpdater()
     
-    static let websiteDownloadURL = URL(string: "https://dynamicnotch.org/#download")!
-    private static let githubTagsURL = URL(string: "https://api.github.com/repos/jackson-storm/DynamicNotch/tags")!
+    static let websiteDownloadURL = URL(string: ProjectLinks.releases)!
+    private static let githubTagsURL = URL(string: ProjectLinks.tagsAPI)!
     
     private enum StorageKeys {
         static let automaticallyChecksForUpdates = "automaticallyChecksForUpdates"
@@ -134,7 +134,7 @@ final class AppUpdater: ObservableObject {
         
         var request = URLRequest(url: Self.githubTagsURL)
         request.httpMethod = "GET"
-        request.setValue("DynamicNotch-App", forHTTPHeaderField: "User-Agent")
+        request.setValue("CapsuleNotch-App", forHTTPHeaderField: "User-Agent")
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.timeoutInterval = 15.0
         
@@ -215,7 +215,7 @@ final class AppUpdater: ObservableObject {
         let alert = NSAlert()
         alert.messageText = NSLocalizedString("update.upToDate.title", value: "You're up to date!", comment: "")
         alert.informativeText = String(
-            format: NSLocalizedString("update.upToDate.message", value: "DynamicNotch %@ is currently the latest version.", comment: ""),
+            format: NSLocalizedString("update.upToDate.message", value: "CapsuleNotch %@ is currently the latest version.", comment: ""),
             currentAppVersion
         )
         alert.alertStyle = .informational

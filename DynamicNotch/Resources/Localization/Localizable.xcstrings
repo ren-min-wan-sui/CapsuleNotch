@@ -44695,7 +44695,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch je open-source aplikace pro macOS, která promění výřez vašeho MacBooku v dynamický a interaktivní prostor."
+            "value" : "CapsuleNotch je open-source aplikace pro macOS, která promění výřez vašeho MacBooku v dynamický a interaktivní prostor."
           }
         },
         "da" : {
@@ -44707,7 +44707,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch ist eine Open-Source-macOS-App, die dynamische Insel-Funktionalität und interaktive Aktivitäten auf deinen Mac bringt."
+            "value" : "CapsuleNotch ist eine Open-Source-macOS-App, die dynamische Insel-Funktionalität und interaktive Aktivitäten auf deinen Mac bringt."
           }
         },
         "el" : {
@@ -44749,7 +44749,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch est une application macOS open-source qui transforme l'encoche de votre MacBook en une surface dynamique et interactive."
+            "value" : "CapsuleNotch est une application macOS open-source qui transforme l'encoche de votre MacBook en une surface dynamique et interactive."
           }
         },
         "he" : {
@@ -44779,19 +44779,19 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch adalah aplikasi macOS sumber terbuka yang mengubah notch MacBook Anda menjadi permukaan yang dinamis dan interaktif."
+            "value" : "CapsuleNotch adalah aplikasi macOS sumber terbuka yang mengubah notch MacBook Anda menjadi permukaan yang dinamis dan interaktif."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch è un'app macOS open-source che trasforma il notch del tuo MacBook in una superficie dinamica e interattiva."
+            "value" : "CapsuleNotch è un'app macOS open-source che trasforma il notch del tuo MacBook in una superficie dinamica e interattiva."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotchはMacBookのノッチをダイナミックでインタラクティブなスペースに変えるオープンソースのmacOSアプリです。"
+            "value" : "CapsuleNotchはMacBookのノッチをダイナミックでインタラクティブなスペースに変えるオープンソースのmacOSアプリです。"
           }
         },
         "kk" : {
@@ -44803,7 +44803,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch는 MacBook의 노치를 역동적이고 대화형 공간으로 바꿔주는 오픈 소스 macOS 앱입니다."
+            "value" : "CapsuleNotch는 MacBook의 노치를 역동적이고 대화형 공간으로 바꿔주는 오픈 소스 macOS 앱입니다."
           }
         },
         "ms" : {
@@ -44821,19 +44821,19 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch is een opensource macOS-app die de notch van je MacBook transformeert in een dynamisch, interactief oppervlak."
+            "value" : "CapsuleNotch is een opensource macOS-app die de notch van je MacBook transformeert in een dynamisch, interactief oppervlak."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch to otwartoźródłowa aplikacja dla macOS, która przekształca notch MacBooka w dynamiczną i interaktywną przestrzeń."
+            "value" : "CapsuleNotch to otwartoźródłowa aplikacja dla macOS, która przekształca notch MacBooka w dynamiczną i interaktywną przestrzeń."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O DynamicNotch é uma aplicação macOS de código aberto que transforma o notch do seu MacBook numa superfície dinâmica e interativa."
+            "value" : "O CapsuleNotch é uma aplicação macOS de código aberto que transforma o notch do seu MacBook numa superfície dinâmica e interativa."
           }
         },
         "ro" : {
@@ -44863,7 +44863,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch är en macOS-app med öppen källkod som förvandlar din MacBooks flärp till en dynamisk och interaktiv yta."
+            "value" : "CapsuleNotch är en macOS-app med öppen källkod som förvandlar din MacBooks flärp till en dynamisk och interaktiv yta."
           }
         },
         "th" : {
@@ -44881,13 +44881,13 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch — це програма з відкритим кодом для macOS, яка перетворює notch вашого MacBook на динамічний інтерактивний простір."
+            "value" : "CapsuleNotch — це програма з відкритим кодом для macOS, яка перетворює notch вашого MacBook на динамічний інтерактивний простір."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch là một ứng dụng macOS mã nguồn mở giúp biến notch trên MacBook của bạn thành một không gian động và tương tác."
+            "value" : "CapsuleNotch là một ứng dụng macOS mã nguồn mở giúp biến notch trên MacBook của bạn thành một không gian động và tương tác."
           }
         },
         "zh-Hans" : {
@@ -44899,7 +44899,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch 是一款開源 macOS 應用程式，將 MacBook 的「瀏海」轉變為動態且互動的介面。"
+            "value" : "CapsuleNotch 是一款開源 macOS 應用程式，將 MacBook 的「瀏海」轉變為動態且互動的介面。"
           }
         }
       }
@@ -45856,6 +45856,484 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "GitHub 儲存庫"
+          }
+        }
+      }
+    },
+    "settings.about.original.desc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリは jackson-storm の DynamicNotch を改変したものです"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This app is a modified version of DynamicNotch by jackson-storm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本应用由 jackson-storm 的 DynamicNotch 修改而来"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本應用程式由 jackson-storm 的 DynamicNotch 修改而來"
+          }
+        }
+      }
+    },
+    "settings.about.original.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original Project"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元のプロジェクト"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Original Project"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原项目"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原始專案"
           }
         }
       }
@@ -92805,7 +93283,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "استخدام الشاشة الرئيسية أثناء عدم توفر الشاشة المحددة، ثم نقل Dynamic Notch مرة أخرى عند توفرها."
+            "value" : "استخدام الشاشة الرئيسية أثناء عدم توفر الشاشة المحددة، ثم نقل CapsuleNotch مرة أخرى عند توفرها."
           }
         },
         "bg" : {
@@ -92853,13 +93331,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use the main display while the selected display is unavailable, then move Dynamic Notch back when it returns."
+            "value" : "Use the main display while the selected display is unavailable, then move CapsuleNotch back when it returns."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa la pantalla principal mientras la pantalla seleccionada no esté disponible y devuelve Dynamic Notch cuando vuelva."
+            "value" : "Usa la pantalla principal mientras la pantalla seleccionada no esté disponible y devuelve CapsuleNotch cuando vuelva."
           }
         },
         "fa" : {
@@ -92979,7 +93457,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Использовать основной дисплей, пока выбранный дисплей недоступен, и возвращать Dynamic Notch обратно, когда он появится."
+            "value" : "Использовать основной дисплей, пока выбранный дисплей недоступен, и возвращать CapsuleNotch обратно, когда он появится."
           }
         },
         "sk" : {
@@ -93009,7 +93487,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçilen ekran kullanılamazken ana ekranı kullan, ekran geri döndüğünde Dynamic Notch'u ona taşı."
+            "value" : "Seçilen ekran kullanılamazken ana ekranı kullan, ekran geri döndüğünde CapsuleNotch'u ona taşı."
           }
         },
         "uk" : {
@@ -93027,7 +93505,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "当所选显示屏不可用时使用主显示屏，并在其恢复后将 Dynamic Notch 移回去。"
+            "value" : "当所选显示屏不可用时使用主显示屏，并在其恢复后将 CapsuleNotch 移回去。"
           }
         },
         "zh-Hant" : {
@@ -95434,25 +95912,25 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تثبيت Dynamic Notch على شاشة واحدة بدلاً من متابعة الشاشة الرئيسية للنظام."
+            "value" : "تثبيت CapsuleNotch على شاشة واحدة بدلاً من متابعة الشاشة الرئيسية للنظام."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закачете Dynamic Notch към един дисплей, вместо да следва главния системен дисплей."
+            "value" : "Закачете CapsuleNotch към един дисплей, вместо да следва главния системен дисплей."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "সিস্টেমের প্রধান ডিসপ্লে অনুসরণ না করে Dynamic Notch-কে একটি একক ডিসপ্লেতে পিন করুন।"
+            "value" : "সিস্টেমের প্রধান ডিসপ্লে অনুসরণ না করে CapsuleNotch-কে একটি একক ডিসপ্লেতে পিন করুন।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fixa Dynamic Notch a una sola pantalla en lloc de seguir la pantalla principal del sistema."
+            "value" : "Fixa CapsuleNotch a una sola pantalla en lloc de seguir la pantalla principal del sistema."
           }
         },
         "cs" : {
@@ -95464,7 +95942,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fastgør Dynamic Notch til én skærm i stedet for at følge systemets hovedskærm."
+            "value" : "Fastgør CapsuleNotch til én skærm i stedet for at følge systemets hovedskærm."
           }
         },
         "de" : {
@@ -95476,37 +95954,37 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Καρφίτσωμα του Dynamic Notch σε μία οθόνη αντί να ακολουθεί την κύρια οθόνη συστήματος."
+            "value" : "Καρφίτσωμα του CapsuleNotch σε μία οθόνη αντί να ακολουθεί την κύρια οθόνη συστήματος."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pin Dynamic Notch to one display instead of following the system main display."
+            "value" : "Pin CapsuleNotch to one display instead of following the system main display."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fija Dynamic Notch en una sola pantalla en lugar de seguir la pantalla principal del sistema."
+            "value" : "Fija CapsuleNotch en una sola pantalla en lugar de seguir la pantalla principal del sistema."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "پین کردن Dynamic Notch به یک صفحه نمایش خاص به جای دنبال کردن صفحه نمایش اصلی سیستم."
+            "value" : "پین کردن CapsuleNotch به یک صفحه نمایش خاص به جای دنبال کردن صفحه نمایش اصلی سیستم."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kiinnitä Dynamic Notch yhteen näyttöön järjestelmän päänäytön seuraamisen sijaan."
+            "value" : "Kiinnitä CapsuleNotch yhteen näyttöön järjestelmän päänäytön seuraamisen sijaan."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I-pin ang Dynamic Notch sa isang display sa halip na sundan ang pangunahing display ng system."
+            "value" : "I-pin ang CapsuleNotch sa isang display sa halip na sundan ang pangunahing display ng system."
           }
         },
         "fr" : {
@@ -95518,25 +95996,25 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצמד את Dynamic Notch לצג אחד במקום לעקוב אחר הצג הראשי של המערכת."
+            "value" : "הצמד את CapsuleNotch לצג אחד במקום לעקוב אחר הצג הראשי של המערכת."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सिस्टम मुख्य डिस्प्ले के बजाय Dynamic Notch को एक डिस्प्ले पर पिन करें।"
+            "value" : "सिस्टम मुख्य डिस्प्ले के बजाय CapsuleNotch को एक डिस्प्ले पर पिन करें।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prikvačite Dynamic Notch na jedan zaslon umjesto praćenja glavnog zaslona sustava."
+            "value" : "Prikvačite CapsuleNotch na jedan zaslon umjesto praćenja glavnog zaslona sustava."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Dynamic Notch rögzítése egy kijelzőre a rendszer fő kijelzőjének követése helyett."
+            "value" : "A CapsuleNotch rögzítése egy kijelzőre a rendszer fő kijelzőjének követése helyett."
           }
         },
         "id" : {
@@ -95560,7 +96038,7 @@
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notch-ты жүйенің негізгі дисплейіне емес, белгілі бір дисплейге бекіту."
+            "value" : "CapsuleNotch-ты жүйенің негізгі дисплейіне емес, белгілі бір дисплейге бекіту."
           }
         },
         "ko" : {
@@ -95572,13 +96050,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sematkan Dynamic Notch pada satu paparan dan bukannya mengikut paparan utama sistem."
+            "value" : "Sematkan CapsuleNotch pada satu paparan dan bukannya mengikut paparan utama sistem."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fest Dynamic Notch til én skjerm i stedet for å følge systemets hovedskjerm."
+            "value" : "Fest CapsuleNotch til én skjerm i stedet for å følge systemets hovedskjerm."
           }
         },
         "nl" : {
@@ -95602,25 +96080,25 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fixează Dynamic Notch pe un ecran în loc să urmărească ecranul principal al sistemului."
+            "value" : "Fixează CapsuleNotch pe un ecran în loc să urmărească ecranul principal al sistemului."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закрепить Dynamic Notch за одним дисплеем вместо следования за системным основным дисплеем."
+            "value" : "Закрепить CapsuleNotch за одним дисплеем вместо следования за системным основным дисплеем."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pripnúť Dynamic Notch k jednému displeju namiesto sledovania hlavného systémového displeja."
+            "value" : "Pripnúť CapsuleNotch k jednému displeju namiesto sledovania hlavného systémového displeja."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закачите Dynamic Notch за један екран уместо праћења главног системског екрана."
+            "value" : "Закачите CapsuleNotch за један екран уместо праћења главног системског екрана."
           }
         },
         "sv" : {
@@ -95632,13 +96110,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ตรึง Dynamic Notch ไว้ที่จอแสดงผลเดียวแทนที่จะติดตามจอหลักของระบบ"
+            "value" : "ตรึง CapsuleNotch ไว้ที่จอแสดงผลเดียวแทนที่จะติดตามจอหลักของระบบ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notch'u sistemin ana ekranını izlemek yerine tek bir ekrana sabitleyin."
+            "value" : "CapsuleNotch'u sistemin ana ekranını izlemek yerine tek bir ekrana sabitleyin."
           }
         },
         "uk" : {
@@ -95656,7 +96134,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将 Dynamic Notch 固定到某个显示屏，而不是跟随系统主显示屏。"
+            "value" : "将 CapsuleNotch 固定到某个显示屏，而不是跟随系统主显示屏。"
           }
         },
         "zh-Hant" : {
@@ -95912,235 +96390,235 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الشاشة المحددة غير متاحة حالياً. سيبقى Dynamic Notch مخفياً حتى عودة تلك الشاشة."
+            "value" : "الشاشة المحددة غير متاحة حالياً. سيبقى CapsuleNotch مخفياً حتى عودة تلك الشاشة."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Избраният дисплей не е достъпен в момента. Dynamic Notch ще остане скрит."
+            "value" : "Избраният дисплей не е достъпен в момента. CapsuleNotch ще остане скрит."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "নির্বাচিত ডিসপ্লে এই মুহূর্তে অনুপলব্ধ। Dynamic Notch লুকানো থাকবে।"
+            "value" : "নির্বাচিত ডিসপ্লে এই মুহূর্তে অনুপলব্ধ। CapsuleNotch লুকানো থাকবে।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La pantalla seleccionada no està disponible ara mateix. Dynamic Notch romandrà amagat."
+            "value" : "La pantalla seleccionada no està disponible ara mateix. CapsuleNotch romandrà amagat."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vybraný displej není momentálně k dispozici. Dynamic Notch zůstane skrytý, dokud se tento monitor znovu nepřipojí."
+            "value" : "Vybraný displej není momentálně k dispozici. CapsuleNotch zůstane skrytý, dokud se tento monitor znovu nepřipojí."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Den valgte skærm er ikke tilgængelig i øjeblikket. Dynamic Notch forbliver skjult."
+            "value" : "Den valgte skærm er ikke tilgængelig i øjeblikket. CapsuleNotch forbliver skjult."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das ausgewählte Display ist derzeit nicht verfügbar. Dynamic Notch bleibt ausgeblendet, bis das Display wieder verbunden wird."
+            "value" : "Das ausgewählte Display ist derzeit nicht verfügbar. CapsuleNotch bleibt ausgeblendet, bis das Display wieder verbunden wird."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η επιλεγμένη οθόνη δεν είναι διαθέσιμη αυτή τη στιγμή. Το Dynamic Notch θα παραμείνει κρυφό."
+            "value" : "Η επιλεγμένη οθόνη δεν είναι διαθέσιμη αυτή τη στιγμή. Το CapsuleNotch θα παραμείνει κρυφό."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The selected display is unavailable right now. Dynamic Notch will stay hidden until that display returns."
+            "value" : "The selected display is unavailable right now. CapsuleNotch will stay hidden until that display returns."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La pantalla seleccionada no está disponible ahora mismo. Dynamic Notch permanecerá oculto hasta que vuelva."
+            "value" : "La pantalla seleccionada no está disponible ahora mismo. CapsuleNotch permanecerá oculto hasta que vuelva."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "صفحه نمایش انتخابی در حال حاضر در دسترس نیست. Dynamic Notch پنهان خواهد ماند."
+            "value" : "صفحه نمایش انتخابی در حال حاضر در دسترس نیست. CapsuleNotch پنهان خواهد ماند."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valittu näyttö ei ole juuri nyt käytettävissä. Dynamic Notch pysyy piilossa."
+            "value" : "Valittu näyttö ei ole juuri nyt käytettävissä. CapsuleNotch pysyy piilossa."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hindi available ang napiling display sa ngayon. Mananatiling nakatago ang Dynamic Notch."
+            "value" : "Hindi available ang napiling display sa ngayon. Mananatiling nakatago ang CapsuleNotch."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'écran sélectionné est actuellement indisponible. Dynamic Notch restera masqué jusqu'au retour de cet écran."
+            "value" : "L'écran sélectionné est actuellement indisponible. CapsuleNotch restera masqué jusqu'au retour de cet écran."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצג שנבחר אינו זמין כעת. Dynamic Notch יישאר מוסתר."
+            "value" : "הצג שנבחר אינו זמין כעת. CapsuleNotch יישאר מוסתר."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "चयनित डिस्प्ले अभी अनुपलब्ध है। Dynamic Notch तब तक छिपा रहेगा जब तक वह डिस्प्ले वापस नहीं आ जाता।"
+            "value" : "चयनित डिस्प्ले अभी अनुपलब्ध है। CapsuleNotch तब तक छिपा रहेगा जब तक वह डिस्प्ले वापस नहीं आ जाता।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odabrani zaslon trenutno nije dostupan. Dynamic Notch ostat će skriven."
+            "value" : "Odabrani zaslon trenutno nije dostupan. CapsuleNotch ostat će skriven."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A kiválasztott kijelző jelenleg nem érhető el. A Dynamic Notch rejtve marad, amíg vissza nem tér."
+            "value" : "A kiválasztott kijelző jelenleg nem érhető el. A CapsuleNotch rejtve marad, amíg vissza nem tér."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Layar yang dipilih saat ini tidak tersedia. Dynamic Notch akan tetap tersembunyi hingga layar ini kembali."
+            "value" : "Layar yang dipilih saat ini tidak tersedia. CapsuleNotch akan tetap tersembunyi hingga layar ini kembali."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lo schermo selezionato non è al momento disponibile. Dynamic Notch rimarrà nascosto fino al ritorno di questo schermo."
+            "value" : "Lo schermo selezionato non è al momento disponibile. CapsuleNotch rimarrà nascosto fino al ritorno di questo schermo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択したディスプレイは現在利用できません。再接続されるまでDynamic Notchは非表示になります。"
+            "value" : "選択したディスプレイは現在利用できません。再接続されるまでCapsuleNotchは非表示になります。"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Таңдалған дисплей қазір қолжетімсіз. Dynamic Notch жасырын қалады."
+            "value" : "Таңдалған дисплей қазір қолжетімсіз. CapsuleNotch жасырын қалады."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선택한 디스플레이를 현재 사용할 수 없습니다. 해당 디스플레이가 다시 연결될 때까지 Dynamic Notch가 숨겨집니다."
+            "value" : "선택한 디스플레이를 현재 사용할 수 없습니다. 해당 디스플레이가 다시 연결될 때까지 CapsuleNotch가 숨겨집니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paparan yang dipilih tidak tersedia sekarang. Dynamic Notch akan kekal tersembunyi."
+            "value" : "Paparan yang dipilih tidak tersedia sekarang. CapsuleNotch akan kekal tersembunyi."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Den valgte skjermen er ikke tilgjengelig for øyeblikket. Dynamic Notch forblir skjult."
+            "value" : "Den valgte skjermen er ikke tilgjengelig for øyeblikket. CapsuleNotch forblir skjult."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het geselecteerde beeldscherm is momenteel niet beschikbaar. Dynamic Notch blijft verborgen totdat dit scherm terugkeert."
+            "value" : "Het geselecteerde beeldscherm is momenteel niet beschikbaar. CapsuleNotch blijft verborgen totdat dit scherm terugkeert."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wybrany ekran jest obecnie niedostępny. Dynamic Notch pozostanie ukryty do czasu ponownego podłączenia tego ekranu."
+            "value" : "Wybrany ekran jest obecnie niedostępny. CapsuleNotch pozostanie ukryty do czasu ponownego podłączenia tego ekranu."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O ecrã selecionado está indisponível. O Dynamic Notch permanecerá oculto até que este ecrã regresse."
+            "value" : "O ecrã selecionado está indisponível. O CapsuleNotch permanecerá oculto até que este ecrã regresse."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ecranul selectat nu este disponibil acum. Dynamic Notch va rămâne ascuns până când ecranul revine."
+            "value" : "Ecranul selectat nu este disponibil acum. CapsuleNotch va rămâne ascuns până când ecranul revine."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выбранный дисплей сейчас недоступен. Dynamic Notch останется скрытым, пока этот дисплей не вернётся."
+            "value" : "Выбранный дисплей сейчас недоступен. CapsuleNotch останется скрытым, пока этот дисплей не вернётся."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vybraný displej momentálne nie je k dispozícii. Dynamic Notch zostane skrytý."
+            "value" : "Vybraný displej momentálne nie je k dispozícii. CapsuleNotch zostane skrytý."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Изабрани екран тренутно није доступан. Dynamic Notch ће остати сакривен."
+            "value" : "Изабрани екран тренутно није доступан. CapsuleNotch ће остати сакривен."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Den valda skärmen är inte tillgänglig för närvarande. Dynamic Notch förblir dold tills denna skärm återansluts."
+            "value" : "Den valda skärmen är inte tillgänglig för närvarande. CapsuleNotch förblir dold tills denna skärm återansluts."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "จอแสดงผลที่เลือกไม่พร้อมใช้งานในขณะนี้ Dynamic Notch จะยังคงซ่อนอยู่จนกว่าจอนั้นจะกลับมา"
+            "value" : "จอแสดงผลที่เลือกไม่พร้อมใช้งานในขณะนี้ CapsuleNotch จะยังคงซ่อนอยู่จนกว่าจอนั้นจะกลับมา"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçilen ekran şu anda kullanılamıyor. O ekran geri dönene kadar Dynamic Notch gizli kalacak."
+            "value" : "Seçilen ekran şu anda kullanılamıyor. O ekran geri dönene kadar CapsuleNotch gizli kalacak."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вибраний дисплей зараз недоступний. Dynamic Notch залишатиметься прихованим, доки цей екран не з'явиться знову."
+            "value" : "Вибраний дисплей зараз недоступний. CapsuleNotch залишатиметься прихованим, доки цей екран не з'явиться знову."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Màn hình đã chọn hiện không khả dụng. Dynamic Notch sẽ vẫn bị ẩn cho đến khi màn hình này hoạt động trở lại."
+            "value" : "Màn hình đã chọn hiện không khả dụng. CapsuleNotch sẽ vẫn bị ẩn cho đến khi màn hình này hoạt động trở lại."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "所选显示屏当前不可用。Dynamic Notch 会保持隐藏，直到该显示屏重新连接。"
+            "value" : "所选显示屏当前不可用。CapsuleNotch 会保持隐藏，直到该显示屏重新连接。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "所選顯示器目前無法使用。在該顯示器重新連接之前，Dynamic Notch 將保持隱藏。"
+            "value" : "所選顯示器目前無法使用。在該顯示器重新連接之前，CapsuleNotch 將保持隱藏。"
           }
         }
       }
@@ -96151,235 +96629,235 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الشاشة المحددة غير متاحة حالياً. Dynamic Notch يتبع الشاشة الرئيسية مؤقتاً."
+            "value" : "الشاشة المحددة غير متاحة حالياً. CapsuleNotch يتبع الشاشة الرئيسية مؤقتاً."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Избраният дисплей не е достъпен в момента. Dynamic Notch временно ще следва главния дисплей."
+            "value" : "Избраният дисплей не е достъпен в момента. CapsuleNotch временно ще следва главния дисплей."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "নির্বাচিত ডিসপ্লে এই মুহূর্তে অনুপলব্ধ। Dynamic Notch সাময়িকভাবে প্রধান ডিসপ্লে অনুসরণ করবে।"
+            "value" : "নির্বাচিত ডিসপ্লে এই মুহূর্তে অনুপলব্ধ। CapsuleNotch সাময়িকভাবে প্রধান ডিসপ্লে অনুসরণ করবে।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La pantalla seleccionada no està disponible ara mateix. Dynamic Notch seguirà temporalment la pantalla principal."
+            "value" : "La pantalla seleccionada no està disponible ara mateix. CapsuleNotch seguirà temporalment la pantalla principal."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vybraný displej není momentálně k dispozici. Dynamic Notch se dočasně zobrazuje na hlavním displeji."
+            "value" : "Vybraný displej není momentálně k dispozici. CapsuleNotch se dočasně zobrazuje na hlavním displeji."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Den valgte skærm er ikke tilgængelig i øjeblikket. Dynamic Notch følger midlertidigt hovedskærmen."
+            "value" : "Den valgte skærm er ikke tilgængelig i øjeblikket. CapsuleNotch følger midlertidigt hovedskærmen."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das ausgewählte Display ist derzeit nicht verfügbar. Dynamic Notch verwendet vorübergehend das Hauptdisplay."
+            "value" : "Das ausgewählte Display ist derzeit nicht verfügbar. CapsuleNotch verwendet vorübergehend das Hauptdisplay."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η επιλεγμένη οθόνη δεν είναι διαθέσιμη αυτή τη στιγμή. Το Dynamic Notch ακολουθεί προσωρινά την κύρια οθόνη."
+            "value" : "Η επιλεγμένη οθόνη δεν είναι διαθέσιμη αυτή τη στιγμή. Το CapsuleNotch ακολουθεί προσωρινά την κύρια οθόνη."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The selected display is unavailable right now. Dynamic Notch is temporarily following the main display."
+            "value" : "The selected display is unavailable right now. CapsuleNotch is temporarily following the main display."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La pantalla seleccionada no está disponible ahora mismo. Dynamic Notch está siguiendo temporalmente la pantalla principal."
+            "value" : "La pantalla seleccionada no está disponible ahora mismo. CapsuleNotch está siguiendo temporalmente la pantalla principal."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "صفحه نمایش انتخابی در حال حاضر در دسترس نیست. Dynamic Notch موقتاً صفحه نمایش اصلی را دنبال می‌کند."
+            "value" : "صفحه نمایش انتخابی در حال حاضر در دسترس نیست. CapsuleNotch موقتاً صفحه نمایش اصلی را دنبال می‌کند."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valittu näyttö ei ole juuri nyt käytettävissä. Dynamic Notch seuraa tilapäisesti päänäyttöä."
+            "value" : "Valittu näyttö ei ole juuri nyt käytettävissä. CapsuleNotch seuraa tilapäisesti päänäyttöä."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hindi available ang napiling display sa ngayon. Pansamantalang susundan ng Dynamic Notch ang pangunahing display."
+            "value" : "Hindi available ang napiling display sa ngayon. Pansamantalang susundan ng CapsuleNotch ang pangunahing display."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'écran sélectionné est actuellement indisponible. Dynamic Notch s'affiche temporairement sur l'écran principal."
+            "value" : "L'écran sélectionné est actuellement indisponible. CapsuleNotch s'affiche temporairement sur l'écran principal."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצג שנבחר אינו זמין כעת. Dynamic Notch עוקב זמנית אחר התצוגה הראשית."
+            "value" : "הצג שנבחר אינו זמין כעת. CapsuleNotch עוקב זמנית אחר התצוגה הראשית."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "चयनित डिस्प्ले अभी अनुपलब्ध है। Dynamic Notch अस्थायी रूप से मुख्य डिस्प्ले पर चल रहा है।"
+            "value" : "चयनित डिस्प्ले अभी अनुपलब्ध है। CapsuleNotch अस्थायी रूप से मुख्य डिस्प्ले पर चल रहा है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odabrani zaslon trenutno nije dostupan. Dynamic Notch privremeno prati glavni zaslon."
+            "value" : "Odabrani zaslon trenutno nije dostupan. CapsuleNotch privremeno prati glavni zaslon."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A kiválasztott kijelző jelenleg nem érhető el. A Dynamic Notch ideiglenesen a fő kijelzőt követi."
+            "value" : "A kiválasztott kijelző jelenleg nem érhető el. A CapsuleNotch ideiglenesen a fő kijelzőt követi."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Layar yang dipilih saat ini tidak tersedia. Dynamic Notch ditampilkan sementara di layar utama."
+            "value" : "Layar yang dipilih saat ini tidak tersedia. CapsuleNotch ditampilkan sementara di layar utama."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lo schermo selezionato non è al momento disponibile. Dynamic Notch viene visualizzato temporaneamente sullo schermo principale."
+            "value" : "Lo schermo selezionato non è al momento disponibile. CapsuleNotch viene visualizzato temporaneamente sullo schermo principale."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択したディスプレイは現在利用できません。Dynamic Notchは一時的にメインディスプレイに表示されます。"
+            "value" : "選択したディスプレイは現在利用できません。CapsuleNotchは一時的にメインディスプレイに表示されます。"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Таңдалған дисплей қазір қолжетімсіз. Dynamic Notch уақытша негізгі дисплейге ауысады."
+            "value" : "Таңдалған дисплей қазір қолжетімсіз. CapsuleNotch уақытша негізгі дисплейге ауысады."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선택한 디스플레이를 현재 사용할 수 없습니다. Dynamic Notch가 임시로 메인 디스플레이에 표시됩니다."
+            "value" : "선택한 디스플레이를 현재 사용할 수 없습니다. CapsuleNotch가 임시로 메인 디스플레이에 표시됩니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paparan yang dipilih tidak tersedia sekarang. Dynamic Notch mengikuti paparan utama buat sementara."
+            "value" : "Paparan yang dipilih tidak tersedia sekarang. CapsuleNotch mengikuti paparan utama buat sementara."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Den valgte skjermen er ikke tilgjengelig for øyeblikket. Dynamic Notch følger midlertidig hovedskjermen."
+            "value" : "Den valgte skjermen er ikke tilgjengelig for øyeblikket. CapsuleNotch følger midlertidig hovedskjermen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het geselecteerde beeldscherm is momenteel niet beschikbaar. Dynamic Notch wordt tijdelijk weergegeven op het hoofdscherm."
+            "value" : "Het geselecteerde beeldscherm is momenteel niet beschikbaar. CapsuleNotch wordt tijdelijk weergegeven op het hoofdscherm."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wybrany ekran jest obecnie niedostępny. Dynamic Notch jest tymczasowo wyświetlany na ekranie głównym."
+            "value" : "Wybrany ekran jest obecnie niedostępny. CapsuleNotch jest tymczasowo wyświetlany na ekranie głównym."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O ecrã selecionado está indisponível. O Dynamic Notch é apresentado temporariamente no ecrã principal."
+            "value" : "O ecrã selecionado está indisponível. O CapsuleNotch é apresentado temporariamente no ecrã principal."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ecranul selectat nu este disponibil acum. Dynamic Notch urmărește temporar ecranul principal."
+            "value" : "Ecranul selectat nu este disponibil acum. CapsuleNotch urmărește temporar ecranul principal."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выбранный дисплей сейчас недоступен. Dynamic Notch временно следует за основным дисплеем."
+            "value" : "Выбранный дисплей сейчас недоступен. CapsuleNotch временно следует за основным дисплеем."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vybraný displej momentálne nie je k dispozícii. Dynamic Notch dočasne sleduje hlavný displej."
+            "value" : "Vybraný displej momentálne nie je k dispozícii. CapsuleNotch dočasne sleduje hlavný displej."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Изабрани екран тренутно није доступан. Dynamic Notch привремено прати главни екран."
+            "value" : "Изабрани екран тренутно није доступан. CapsuleNotch привремено прати главни екран."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Den valda skärmen är inte tillgänglig för närvarande. Dynamic Notch visas tillfälligt på huvudskärmen."
+            "value" : "Den valda skärmen är inte tillgänglig för närvarande. CapsuleNotch visas tillfälligt på huvudskärmen."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "จอแสดงผลที่เลือกไม่พร้อมใช้งานในขณะนี้ Dynamic Notch กำลังติดตามจอหลักชั่วคราว"
+            "value" : "จอแสดงผลที่เลือกไม่พร้อมใช้งานในขณะนี้ CapsuleNotch กำลังติดตามจอหลักชั่วคราว"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçilen ekran şu anda kullanılamıyor. Dynamic Notch geçici olarak ana ekranı izliyor."
+            "value" : "Seçilen ekran şu anda kullanılamıyor. CapsuleNotch geçici olarak ana ekranı izliyor."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вибраний дисплей зараз недоступний. Dynamic Notch тимчасово відображається на головному дисплеї."
+            "value" : "Вибраний дисплей зараз недоступний. CapsuleNotch тимчасово відображається на головному дисплеї."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Màn hình đã chọn hiện không khả dụng. Dynamic Notch tạm thời hiển thị trên màn hình chính."
+            "value" : "Màn hình đã chọn hiện không khả dụng. CapsuleNotch tạm thời hiển thị trên màn hình chính."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "所选显示屏当前不可用。Dynamic Notch 正在临时跟随主显示屏。"
+            "value" : "所选显示屏当前不可用。CapsuleNotch 正在临时跟随主显示屏。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "所選顯示器目前無法使用。Dynamic Notch 將暫時顯示在主顯示器上。"
+            "value" : "所選顯示器目前無法使用。CapsuleNotch 將暫時顯示在主顯示器上。"
           }
         }
       }
@@ -139027,235 +139505,235 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختر الشاشة التي يجب أن يستخدمها Dynamic Notch."
+            "value" : "اختر الشاشة التي يجب أن يستخدمها CapsuleNotch."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyberte displej, který má Dynamic Notch používat."
+            "value" : "Vyberte displej, který má CapsuleNotch používat."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle das Display, das Dynamic Notch verwenden soll."
+            "value" : "Wähle das Display, das CapsuleNotch verwenden soll."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige qué pantalla debe usar Dynamic Notch."
+            "value" : "Elige qué pantalla debe usar CapsuleNotch."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisir l'écran que Dynamic Notch doit utiliser."
+            "value" : "Choisir l'écran que CapsuleNotch doit utiliser."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pilih layar yang harus digunakan Dynamic Notch."
+            "value" : "Pilih layar yang harus digunakan CapsuleNotch."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegli lo schermo che Dynamic Notch deve utilizzare."
+            "value" : "Scegli lo schermo che CapsuleNotch deve utilizzare."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notchを表示するディスプレイを選択します。"
+            "value" : "CapsuleNotchを表示するディスプレイを選択します。"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notch를 사용할 디스플레이를 선택하세요."
+            "value" : "CapsuleNotch를 사용할 디스플레이를 선택하세요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kies het scherm dat Dynamic Notch moet gebruiken."
+            "value" : "Kies het scherm dat CapsuleNotch moet gebruiken."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wybierz ekran, którego ma używać Dynamic Notch."
+            "value" : "Wybierz ekran, którego ma używać CapsuleNotch."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolher o ecrã que o Dynamic Notch deve utilizar."
+            "value" : "Escolher o ecrã que o CapsuleNotch deve utilizar."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите, какой дисплей должен использовать Dynamic Notch."
+            "value" : "Выберите, какой дисплей должен использовать CapsuleNotch."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Välj den skärm som Dynamic Notch ska använda."
+            "value" : "Välj den skärm som CapsuleNotch ska använda."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose which display Dynamic Notch should use."
+            "value" : "Choose which display CapsuleNotch should use."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notch'un hangi ekranı kullanacağını seçin."
+            "value" : "CapsuleNotch'un hangi ekranı kullanacağını seçin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виберіть дисплей, який повинен використовувати Dynamic Notch."
+            "value" : "Виберіть дисплей, який повинен використовувати CapsuleNotch."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chọn màn hình mà Dynamic Notch sẽ sử dụng."
+            "value" : "Chọn màn hình mà CapsuleNotch sẽ sử dụng."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择 Dynamic Notch 应使用的显示器。"
+            "value" : "选择 CapsuleNotch 应使用的显示器。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選擇 Dynamic Notch 應使用的顯示器。"
+            "value" : "選擇 CapsuleNotch 應使用的顯示器。"
           }
         }
       }
@@ -168997,235 +169475,235 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أعد تشغيل DynamicNotch لتطبيق هذا التغيير."
+            "value" : "أعد تشغيل CapsuleNotch لتطبيق هذا التغيير."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Рестартирайте DynamicNotch, за да приложите промяната."
+            "value" : "Рестартирайте CapsuleNotch, за да приложите промяната."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "পরিবর্তনটি প্রয়োগ করতে DynamicNotch পুনরায় চালু করুন।"
+            "value" : "পরিবর্তনটি প্রয়োগ করতে CapsuleNotch পুনরায় চালু করুন।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reinicia DynamicNotch per aplicar aquest canvi."
+            "value" : "Reinicia CapsuleNotch per aplicar aquest canvi."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro použití změny restartujte DynamicNotch."
+            "value" : "Pro použití změny restartujte CapsuleNotch."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Genstart DynamicNotch for at anvende ændringen."
+            "value" : "Genstart CapsuleNotch for at anvende ændringen."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starte DynamicNotch neu, um die Änderung zu übernehmen."
+            "value" : "Starte CapsuleNotch neu, um die Änderung zu übernehmen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επανεκκινήστε το DynamicNotch για να εφαρμοστεί η αλλαγή."
+            "value" : "Επανεκκινήστε το CapsuleNotch για να εφαρμοστεί η αλλαγή."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restart DynamicNotch to apply this change."
+            "value" : "Restart CapsuleNotch to apply this change."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reinicia DynamicNotch para aplicar el cambio."
+            "value" : "Reinicia CapsuleNotch para aplicar el cambio."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "برای اعمال این تغییر، DynamicNotch را دوباره راه‌اندازی کنید."
+            "value" : "برای اعمال این تغییر، CapsuleNotch را دوباره راه‌اندازی کنید."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käynnistä DynamicNotch uudelleen, jotta muutos tulee voimaan."
+            "value" : "Käynnistä CapsuleNotch uudelleen, jotta muutos tulee voimaan."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I-restart ang DynamicNotch para mailapat ang pagbabago."
+            "value" : "I-restart ang CapsuleNotch para mailapat ang pagbabago."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Redémarrez DynamicNotch pour appliquer ce changement."
+            "value" : "Redémarrez CapsuleNotch pour appliquer ce changement."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "יש להפעיל מחדש את DynamicNotch כדי להחיל את השינוי."
+            "value" : "יש להפעיל מחדש את CapsuleNotch כדי להחיל את השינוי."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "बदलाव लागू करने के लिए DynamicNotch को पुनः चालू करें।"
+            "value" : "बदलाव लागू करने के लिए CapsuleNotch को पुनः चालू करें।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ponovno pokrenite DynamicNotch za primjenu promjene."
+            "value" : "Ponovno pokrenite CapsuleNotch za primjenu promjene."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A módosítás alkalmazásához indítsa újra a DynamicNotch alkalmazást."
+            "value" : "A módosítás alkalmazásához indítsa újra a CapsuleNotch alkalmazást."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mulai ulang DynamicNotch untuk menerapkan perubahan ini."
+            "value" : "Mulai ulang CapsuleNotch untuk menerapkan perubahan ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riavvia DynamicNotch per applicare la modifica."
+            "value" : "Riavvia CapsuleNotch per applicare la modifica."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "変更を適用するには DynamicNotch を再起動してください。"
+            "value" : "変更を適用するには CapsuleNotch を再起動してください。"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Өзгерісті қолдану үшін DynamicNotch қолданбасын қайта іске қосыңыз."
+            "value" : "Өзгерісті қолдану үшін CapsuleNotch қолданбасын қайта іске қосыңыз."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "변경 사항을 적용하려면 DynamicNotch를 재시작하세요."
+            "value" : "변경 사항을 적용하려면 CapsuleNotch를 재시작하세요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mulakan semula DynamicNotch untuk menggunakan perubahan ini."
+            "value" : "Mulakan semula CapsuleNotch untuk menggunakan perubahan ini."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start DynamicNotch på nytt for å ta i bruk endringen."
+            "value" : "Start CapsuleNotch på nytt for å ta i bruk endringen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Herstart DynamicNotch om de wijziging toe te passen."
+            "value" : "Herstart CapsuleNotch om de wijziging toe te passen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uruchom ponownie DynamicNotch, aby zastosować zmianę."
+            "value" : "Uruchom ponownie CapsuleNotch, aby zastosować zmianę."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reinicie o DynamicNotch para aplicar a alteração."
+            "value" : "Reinicie o CapsuleNotch para aplicar a alteração."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Repornește DynamicNotch pentru a aplica modificarea."
+            "value" : "Repornește CapsuleNotch pentru a aplica modificarea."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перезапустите DynamicNotch, чтобы применить изменение."
+            "value" : "Перезапустите CapsuleNotch, чтобы применить изменение."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na použitie zmeny reštartujte DynamicNotch."
+            "value" : "Na použitie zmeny reštartujte CapsuleNotch."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поново покрените DynamicNotch да бисте применили промену."
+            "value" : "Поново покрените CapsuleNotch да бисте применили промену."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starta om DynamicNotch för att tillämpa ändringen."
+            "value" : "Starta om CapsuleNotch för att tillämpa ändringen."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เริ่ม DynamicNotch ใหม่เพื่อใช้การเปลี่ยนแปลงนี้"
+            "value" : "เริ่ม CapsuleNotch ใหม่เพื่อใช้การเปลี่ยนแปลงนี้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Değişikliği uygulamak için DynamicNotch'u yeniden başlatın."
+            "value" : "Değişikliği uygulamak için CapsuleNotch'u yeniden başlatın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перезапустіть DynamicNotch, щоб застосувати зміну."
+            "value" : "Перезапустіть CapsuleNotch, щоб застосувати зміну."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khởi động lại DynamicNotch để áp dụng thay đổi."
+            "value" : "Khởi động lại CapsuleNotch để áp dụng thay đổi."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "重新启动 DynamicNotch 以应用此更改。"
+            "value" : "重新启动 CapsuleNotch 以应用此更改。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "重新啟動 DynamicNotch 以套用此變更。"
+            "value" : "重新啟動 CapsuleNotch 以套用此變更。"
           }
         }
       }
@@ -177637,7 +178115,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über DynamicNotch"
+            "value" : "Über CapsuleNotch"
           }
         },
         "el" : {
@@ -186922,235 +187400,235 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختصارات لوحة المفاتيح العامة لإجراءات DynamicNotch."
+            "value" : "اختصارات لوحة المفاتيح العامة لإجراءات CapsuleNotch."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Глобални клавишни комбинации за действия в DynamicNotch."
+            "value" : "Глобални клавишни комбинации за действия в CapsuleNotch."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch কাজের জন্য গ্লোবাল কীবোর্ড শর্টকাট।"
+            "value" : "CapsuleNotch কাজের জন্য গ্লোবাল কীবোর্ড শর্টকাট।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dreceres de teclat globals per a les accions de DynamicNotch."
+            "value" : "Dreceres de teclat globals per a les accions de CapsuleNotch."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Globální klávesové zkratky pro akce v DynamicNotch."
+            "value" : "Globální klávesové zkratky pro akce v CapsuleNotch."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Globale tastaturgenveje til DynamicNotch-handlinger."
+            "value" : "Globale tastaturgenveje til CapsuleNotch-handlinger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Globale Tastaturkurzbefehle für DynamicNotch-Aktionen."
+            "value" : "Globale Tastaturkurzbefehle für CapsuleNotch-Aktionen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Καθολικές συντομεύσεις πληκτρολογίου για ενέργειες του DynamicNotch."
+            "value" : "Καθολικές συντομεύσεις πληκτρολογίου για ενέργειες του CapsuleNotch."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Global keyboard shortcuts for DynamicNotch actions."
+            "value" : "Global keyboard shortcuts for CapsuleNotch actions."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atajos de teclado globales para las acciones de DynamicNotch."
+            "value" : "Atajos de teclado globales para las acciones de CapsuleNotch."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "میان‌برهای صفحه‌کلید سراسری برای اقدامات DynamicNotch."
+            "value" : "میان‌برهای صفحه‌کلید سراسری برای اقدامات CapsuleNotch."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yleiset pikanäppäimet DynamicNotch-toiminnoille."
+            "value" : "Yleiset pikanäppäimet CapsuleNotch-toiminnoille."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mga pandaigdigang shortcut sa keyboard para sa mga aksyon ng DynamicNotch."
+            "value" : "Mga pandaigdigang shortcut sa keyboard para sa mga aksyon ng CapsuleNotch."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Raccourcis clavier globaux pour les actions DynamicNotch."
+            "value" : "Raccourcis clavier globaux pour les actions CapsuleNotch."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "קיצורי מקלדת גלובליים לפעולות ב-DynamicNotch."
+            "value" : "קיצורי מקלדת גלובליים לפעולות ב-CapsuleNotch."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch क्रियाओं के लिए ग्लोबल कीबोर्ड शॉर्टकट।"
+            "value" : "CapsuleNotch क्रियाओं के लिए ग्लोबल कीबोर्ड शॉर्टकट।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Globalni prečaci tipkovnice za radnje u DynamicNotch."
+            "value" : "Globalni prečaci tipkovnice za radnje u CapsuleNotch."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Globális billentyűparancsok a DynamicNotch műveleteihez."
+            "value" : "Globális billentyűparancsok a CapsuleNotch műveleteihez."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pintasan papan ketik global untuk tindakan DynamicNotch."
+            "value" : "Pintasan papan ketik global untuk tindakan CapsuleNotch."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abbreviazioni da tastiera globali per le azioni di DynamicNotch."
+            "value" : "Abbreviazioni da tastiera globali per le azioni di CapsuleNotch."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotchの操作用グローバルキーボードショートカット。"
+            "value" : "CapsuleNotchの操作用グローバルキーボードショートカット。"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch әрекеттеріне арналған жалпы төте пернелер."
+            "value" : "CapsuleNotch әрекеттеріне арналған жалпы төте пернелер."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch 동작을 위한 전역 키보드 단축키입니다."
+            "value" : "CapsuleNotch 동작을 위한 전역 키보드 단축키입니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pintasan papan kekunci global untuk tindakan DynamicNotch."
+            "value" : "Pintasan papan kekunci global untuk tindakan CapsuleNotch."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Globale tastatursnarveier for DynamicNotch-handlinger."
+            "value" : "Globale tastatursnarveier for CapsuleNotch-handlinger."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Globale sneltoetsen voor acties in DynamicNotch."
+            "value" : "Globale sneltoetsen voor acties in CapsuleNotch."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Globalne skróty klawiszowe dla akcji DynamicNotch."
+            "value" : "Globalne skróty klawiszowe dla akcji CapsuleNotch."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atalhos de teclado globais para ações do DynamicNotch."
+            "value" : "Atalhos de teclado globais para ações do CapsuleNotch."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scurtături globale de tastatură pentru acțiunile DynamicNotch."
+            "value" : "Scurtături globale de tastatură pentru acțiunile CapsuleNotch."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Глобальные сочетания клавиш для действий в DynamicNotch."
+            "value" : "Глобальные сочетания клавиш для действий в CapsuleNotch."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Globálne klávesové skratky pre akcie v DynamicNotch."
+            "value" : "Globálne klávesové skratky pre akcie v CapsuleNotch."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Глобалне пречице на тастатури за радње у DynamicNotch."
+            "value" : "Глобалне пречице на тастатури за радње у CapsuleNotch."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Globala kortkommandon för DynamicNotch-åtgärder."
+            "value" : "Globala kortkommandon för CapsuleNotch-åtgärder."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ทางลัดแป้นพิมพ์ส่วนกลางสำหรับการทำงานของ DynamicNotch"
+            "value" : "ทางลัดแป้นพิมพ์ส่วนกลางสำหรับการทำงานของ CapsuleNotch"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DynamicNotch eylemleri için genel klavye kısayolları."
+            "value" : "CapsuleNotch eylemleri için genel klavye kısayolları."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Глобальні комбінації клавіш для дій у DynamicNotch."
+            "value" : "Глобальні комбінації клавіш для дій у CapsuleNotch."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phím tắt bàn phím toàn cục cho các tác vụ DynamicNotch."
+            "value" : "Phím tắt bàn phím toàn cục cho các tác vụ CapsuleNotch."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用于 DynamicNotch 操作的全局快捷键。"
+            "value" : "用于 CapsuleNotch 操作的全局快捷键。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用於 DynamicNotch 操作的全域快速鍵。"
+            "value" : "用於 CapsuleNotch 操作的全域快速鍵。"
           }
         }
       }
@@ -192897,235 +193375,235 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تشغيل Dynamic Notch تلقائياً عند تسجيل الدخول."
+            "value" : "تشغيل CapsuleNotch تلقائياً عند تسجيل الدخول."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Автоматично стартиране на Dynamic Notch при влизане в системата."
+            "value" : "Автоматично стартиране на CapsuleNotch при влизане в системата."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "লগইনে স্বয়ংক্রিয়ভাবে Dynamic Notch চালু করুন।"
+            "value" : "লগইনে স্বয়ংক্রিয়ভাবে CapsuleNotch চালু করুন।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inicia Dynamic Notch automàticament en iniciar la sessió."
+            "value" : "Inicia CapsuleNotch automàticament en iniciar la sessió."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automaticky spustit Dynamic Notch při přihlášení."
+            "value" : "Automaticky spustit CapsuleNotch při přihlášení."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start Dynamic Notch automatisk, når du logger ind."
+            "value" : "Start CapsuleNotch automatisk, når du logger ind."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notch beim Anmelden automatisch starten."
+            "value" : "CapsuleNotch beim Anmelden automatisch starten."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αυτόματη εκκίνηση του Dynamic Notch κατά τη σύνδεση."
+            "value" : "Αυτόματη εκκίνηση του CapsuleNotch κατά τη σύνδεση."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Launch Dynamic Notch automatically when you sign in."
+            "value" : "Launch CapsuleNotch automatically when you sign in."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir Dynamic Notch automáticamente al iniciar sesión."
+            "value" : "Abrir CapsuleNotch automáticamente al iniciar sesión."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "راه‌اندازی خودکار Dynamic Notch در هنگام ورود به سیستم."
+            "value" : "راه‌اندازی خودکار CapsuleNotch در هنگام ورود به سیستم."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käynnistä Dynamic Notch automaattisesti sisäänkirjautumisen yhteydessä."
+            "value" : "Käynnistä CapsuleNotch automaattisesti sisäänkirjautumisen yhteydessä."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Awtomatikong ilunsad ang Dynamic Notch sa pag-login."
+            "value" : "Awtomatikong ilunsad ang CapsuleNotch sa pag-login."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lancer Dynamic Notch automatiquement lors de la connexion."
+            "value" : "Lancer CapsuleNotch automatiquement lors de la connexion."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הפעל את Dynamic Notch אוטומטית בעת הכניסה למערכת."
+            "value" : "הפעל את CapsuleNotch אוטומטית בעת הכניסה למערכת."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "जब आप साइन इन करें तो Dynamic Notch को स्वचालित रूप से लॉन्च करें।"
+            "value" : "जब आप साइन इन करें तो CapsuleNotch को स्वचालित रूप से लॉन्च करें।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatski pokreni Dynamic Notch pri prijavi."
+            "value" : "Automatski pokreni CapsuleNotch pri prijavi."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Dynamic Notch automatikus elindítása bejelentkezéskor."
+            "value" : "A CapsuleNotch automatikus elindítása bejelentkezéskor."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luncurkan Dynamic Notch secara otomatis saat login."
+            "value" : "Luncurkan CapsuleNotch secara otomatis saat login."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avvia Dynamic Notch automaticamente all'accesso."
+            "value" : "Avvia CapsuleNotch automaticamente all'accesso."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ログイン時にDynamic Notchを自動的に起動します。"
+            "value" : "ログイン時にCapsuleNotchを自動的に起動します。"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Жүйеге кіргенде Dynamic Notch-ты автоматты түрде іске қосу."
+            "value" : "Жүйеге кіргенде CapsuleNotch-ты автоматты түрде іске қосу."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "로그인 시 Dynamic Notch를 자동으로 실행합니다."
+            "value" : "로그인 시 CapsuleNotch를 자동으로 실행합니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lancarkan Dynamic Notch secara automatik apabila anda log masuk."
+            "value" : "Lancarkan CapsuleNotch secara automatik apabila anda log masuk."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start Dynamic Notch automatisk når du logger på."
+            "value" : "Start CapsuleNotch automatisk når du logger på."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start Dynamic Notch automatisch bij het inloggen."
+            "value" : "Start CapsuleNotch automatisch bij het inloggen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uruchamiaj Dynamic Notch automatycznie przy logowaniu."
+            "value" : "Uruchamiaj CapsuleNotch automatycznie przy logowaniu."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciar o Dynamic Notch automaticamente ao iniciar a sessão."
+            "value" : "Iniciar o CapsuleNotch automaticamente ao iniciar a sessão."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lansează Dynamic Notch automat când vă conectați."
+            "value" : "Lansează CapsuleNotch automat când vă conectați."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запускать Dynamic Notch автоматически при входе в систему."
+            "value" : "Запускать CapsuleNotch автоматически при входе в систему."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automaticky spustiť Dynamic Notch pri prihlásení."
+            "value" : "Automaticky spustiť CapsuleNotch pri prihlásení."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Аутоматски покрени Dynamic Notch при пријави."
+            "value" : "Аутоматски покрени CapsuleNotch при пријави."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starta Dynamic Notch automatiskt vid inloggning."
+            "value" : "Starta CapsuleNotch automatiskt vid inloggning."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิดใช้ Dynamic Notch โดยอัตโนมัติเมื่อคุณเข้าสู่ระบบ"
+            "value" : "เปิดใช้ CapsuleNotch โดยอัตโนมัติเมื่อคุณเข้าสู่ระบบ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oturum açtığınızda Dynamic Notch'u otomatik olarak başlat."
+            "value" : "Oturum açtığınızda CapsuleNotch'u otomatik olarak başlat."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Автоматично запускати Dynamic Notch під час входу в систему."
+            "value" : "Автоматично запускати CapsuleNotch під час входу в систему."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tự động khởi chạy Dynamic Notch khi đăng nhập."
+            "value" : "Tự động khởi chạy CapsuleNotch khi đăng nhập."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "登录时自动启动 Dynamic Notch。"
+            "value" : "登录时自动启动 CapsuleNotch。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "登入時自動啟動 Dynamic Notch。"
+            "value" : "登入時自動啟動 CapsuleNotch。"
           }
         }
       }
@@ -198633,235 +199111,235 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "السماح لـ Dynamic Notch بالتحقق من الإصدارات الجديدة تلقائياً."
+            "value" : "السماح لـ CapsuleNotch بالتحقق من الإصدارات الجديدة تلقائياً."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Позволете на Dynamic Notch да проверява автоматично за нови версии."
+            "value" : "Позволете на CapsuleNotch да проверява автоматично за нови версии."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notch-কে স্বয়ংক্রিয়ভাবে নতুন সংস্করণ চেক করার অনুমতি দিন।"
+            "value" : "CapsuleNotch-কে স্বয়ংক্রিয়ভাবে নতুন সংস্করণ চেক করার অনুমতি দিন।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permet que Dynamic Notch cerqui automàticament noves versions."
+            "value" : "Permet que CapsuleNotch cerqui automàticament noves versions."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Povolit aplikaci Dynamic Notch automaticky vyhledávat nové verze."
+            "value" : "Povolit aplikaci CapsuleNotch automaticky vyhledávat nové verze."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lad Dynamic Notch søge efter nye versioner automatisk."
+            "value" : "Lad CapsuleNotch søge efter nye versioner automatisk."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notch automatisch nach neuen Versionen suchen lassen."
+            "value" : "CapsuleNotch automatisch nach neuen Versionen suchen lassen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Να επιτρέπεται στο Dynamic Notch να ελέγχει αυτόματα για νέες εκδόσεις."
+            "value" : "Να επιτρέπεται στο CapsuleNotch να ελέγχει αυτόματα για νέες εκδόσεις."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Let Dynamic Notch check for new versions automatically."
+            "value" : "Let CapsuleNotch check for new versions automatically."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir que Dynamic Notch busque nuevas versiones automáticamente."
+            "value" : "Permitir que CapsuleNotch busque nuevas versiones automáticamente."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اجازه به Dynamic Notch برای بررسی خودکار نسخه‌های جدید."
+            "value" : "اجازه به CapsuleNotch برای بررسی خودکار نسخه‌های جدید."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anna Dynamic Notchin tarkistaa uudet versiot automaattisesti."
+            "value" : "Anna CapsuleNotchin tarkistaa uudet versiot automaattisesti."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Payagan ang Dynamic Notch na awtomatikong maghanap ng mga bagong bersyon."
+            "value" : "Payagan ang CapsuleNotch na awtomatikong maghanap ng mga bagong bersyon."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autoriser Dynamic Notch à rechercher automatiquement les nouvelles versions."
+            "value" : "Autoriser CapsuleNotch à rechercher automatiquement les nouvelles versions."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אפשר ל-Dynamic Notch לבדוק אוטומטית אם יש גרסאות חדשות."
+            "value" : "אפשר ל-CapsuleNotch לבדוק אוטומטית אם יש גרסאות חדשות."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notch को नए संस्करणों की स्वचालित रूप से जांच करने दें।"
+            "value" : "CapsuleNotch को नए संस्करणों की स्वचालित रूप से जांच करने दें।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dopusti aplikaciji Dynamic Notch automatsku provjeru novih verzija."
+            "value" : "Dopusti aplikaciji CapsuleNotch automatsku provjeru novih verzija."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Dynamic Notch automatikusan keresse az új verziókat."
+            "value" : "A CapsuleNotch automatikusan keresse az új verziókat."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izinkan Dynamic Notch untuk secara otomatis memeriksa versi baru."
+            "value" : "Izinkan CapsuleNotch untuk secara otomatis memeriksa versi baru."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consenti a Dynamic Notch di cercare automaticamente le nuove versioni."
+            "value" : "Consenti a CapsuleNotch di cercare automaticamente le nuove versioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notchが新しいバージョンを自動的に確認することを許可します。"
+            "value" : "CapsuleNotchが新しいバージョンを自動的に確認することを許可します。"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notch-қа жаңа нұсқаларды автоматты түрде тексеруге рұқсат беру."
+            "value" : "CapsuleNotch-қа жаңа нұсқаларды автоматты түрде тексеруге рұқсат беру."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notch가 새 버전을 자동으로 확인하도록 허용합니다."
+            "value" : "CapsuleNotch가 새 버전을 자동으로 확인하도록 허용합니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Benarkan Dynamic Notch menyemak versi baharu secara automatik."
+            "value" : "Benarkan CapsuleNotch menyemak versi baharu secara automatik."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La Dynamic Notch se etter nye versjoner automatisk."
+            "value" : "La CapsuleNotch se etter nye versjoner automatisk."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laat Dynamic Notch automatisch naar nieuwe versies zoeken."
+            "value" : "Laat CapsuleNotch automatisch naar nieuwe versies zoeken."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zezwalaj Dynamic Notch na automatyczne sprawdzanie nowych wersji."
+            "value" : "Zezwalaj CapsuleNotch na automatyczne sprawdzanie nowych wersji."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir que o Dynamic Notch procure novas versões automaticamente."
+            "value" : "Permitir que o CapsuleNotch procure novas versões automaticamente."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permiteți ca Dynamic Notch să caute automat versiuni noi."
+            "value" : "Permiteți ca CapsuleNotch să caute automat versiuni noi."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Позволить Dynamic Notch автоматически проверять наличие новых версий."
+            "value" : "Позволить CapsuleNotch автоматически проверять наличие новых версий."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Umožniť aplikácii Dynamic Notch automaticky kontrolovať nové verzie."
+            "value" : "Umožniť aplikácii CapsuleNotch automaticky kontrolovať nové verzie."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дозволи апликацији Dynamic Notch аутоматску проверу нових верзија."
+            "value" : "Дозволи апликацији CapsuleNotch аутоматску проверу нових верзија."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tillåt Dynamic Notch att automatiskt söka efter nya versioner."
+            "value" : "Tillåt CapsuleNotch att automatiskt söka efter nya versioner."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ให้ Dynamic Notch ตรวจหาเวอร์ชันใหม่โดยอัตโนมัติ"
+            "value" : "ให้ CapsuleNotch ตรวจหาเวอร์ชันใหม่โดยอัตโนมัติ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dynamic Notch'un yeni sürümleri otomatik olarak denetlemesine izin verin."
+            "value" : "CapsuleNotch'un yeni sürümleri otomatik olarak denetlemesine izin verin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дозволити Dynamic Notch автоматично перевіряти наявність нових версій."
+            "value" : "Дозволити CapsuleNotch автоматично перевіряти наявність нових версій."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cho phép Dynamic Notch tự động kiểm tra các phiên bản mới."
+            "value" : "Cho phép CapsuleNotch tự động kiểm tra các phiên bản mới."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "允许 Dynamic Notch 自动检查新版本。"
+            "value" : "允许 CapsuleNotch 自动检查新版本。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "允許 Dynamic Notch 自動檢查新版本。"
+            "value" : "允許 CapsuleNotch 自動檢查新版本。"
           }
         }
       }
@@ -208454,7 +208932,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DynamicNotch %@ is currently the latest version."
+            "value" : "CapsuleNotch %@ is currently the latest version."
           }
         }
       }

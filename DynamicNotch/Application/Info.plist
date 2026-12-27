@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>NSCameraUsageDescription</key>
-	<string>DynamicNotch needs access to your camera to display a camera preview in the notch.</string>
+	<string>CapsuleNotch needs access to your camera to display a camera preview in the notch.</string>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>DynamicNotch reads the sound your Mac is playing to draw the live waveform. Nothing is recorded or saved.</string>
+	<string>CapsuleNotch reads the sound your Mac is playing to draw the live waveform. Nothing is recorded or saved.</string>
 	<key>NSCalendarsUsageDescription</key>
-	<string>DynamicNotch needs access to your calendar to display upcoming events in the notch.</string>
+	<string>CapsuleNotch needs access to your calendar to display upcoming events in the notch.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>DynamicNotch needs access to your calendar to display upcoming events in the notch.</string>
+	<string>CapsuleNotch needs access to your calendar to display upcoming events in the notch.</string>
 	<key>NSSupportsAutomaticTermination</key>
 	<false/>
 </dict>
