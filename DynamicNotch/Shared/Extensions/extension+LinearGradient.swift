@@ -18,7 +18,7 @@ extension LinearGradient {
     
     static var logoGradient: LinearGradient {
         LinearGradient(
-            colors: [.green, .cyan],
+            colors: [.orange, .yellow],
             startPoint: .bottomLeading,
             endPoint: .topTrailing
         )

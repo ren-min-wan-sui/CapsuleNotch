@@ -44719,7 +44719,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn your MacBook notch into a live interactive surface. Control media, track downloads, manage timers, and monitor system events with fluid animations."
+            "value" : "Turns the notch of your MacBook into a living capsule: a waveform that follows the real sound, exact download progress, timers, and system Live Activities."
           }
         },
         "es" : {
@@ -44791,7 +44791,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CapsuleNotchはMacBookのノッチをダイナミックでインタラクティブなスペースに変えるオープンソースのmacOSアプリです。"
+            "value" : "MacBookのノッチを生きたカプセルに変えます。実際の音に合わせて動く波形、正確なダウンロードの進み具合、タイマー、システムのライブアクティビティを表示します。"
           }
         },
         "kk" : {
@@ -44893,13 +44893,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将您的 MacBook 齐刘海转变为实时交互界面。通过流畅的动画控制媒体、跟踪下载、管理计时器并监控系统事件。"
+            "value" : "把 MacBook 的刘海变成一颗会动的胶囊：跟着真实声音跳动的波形、精确的下载进度、计时器，还有系统的实时活动。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CapsuleNotch 是一款開源 macOS 應用程式，將 MacBook 的「瀏海」轉變為動態且互動的介面。"
+            "value" : "把 MacBook 的瀏海變成一顆會動的膠囊：跟著真實聲音跳動的波形、精確的下載進度、計時器，還有系統的即時動態。"
           }
         }
       }

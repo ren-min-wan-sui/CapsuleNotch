@@ -16,7 +16,7 @@ If you are testing a local or modified build, please verify the issue against th
 
 Please do not open a public GitHub issue with the details of a suspected security vulnerability.
 
-CapsuleNotch is a modified version of [DynamicNotch](https://github.com/jackson-storm/DynamicNotch). For a problem in one of the [changes made here](README.md#-what-this-version-changes), use **Report a vulnerability** on the Security tab of this repository.
+CapsuleNotch is a modified version of [DynamicNotch](https://github.com/jackson-storm/DynamicNotch). For a problem in one of the [changes made here](README.md#-what-makes-it-different), use **Report a vulnerability** on the Security tab of this repository.
 
 The rest of this page is the policy of the original project. Use it for problems that also occur there.
 

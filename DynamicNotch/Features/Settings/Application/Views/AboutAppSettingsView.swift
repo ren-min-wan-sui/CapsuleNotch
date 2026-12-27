@@ -157,19 +157,8 @@ struct AboutAppSettingsView: View {
                 imageName: "gitHub",
                 color: .clear,
                 cornerRadius: 30,
-                position: .middle,
-                url: ProjectLinks.originalSource,
-                onRequestInternetAccess: onRequestInternetAccess
-            )
-            
-            SettingsUrlRowView(
-                title: "settings.about.telegramChannel.title",
-                description: "settings.about.telegramChannel.desc",
-                imageName: "telegram",
-                color: .clear,
-                cornerRadius: 30,
                 position: .last,
-                url: "https://t.me/Dynamic_Notch",
+                url: ProjectLinks.originalSource,
                 onRequestInternetAccess: onRequestInternetAccess
             )
         }
